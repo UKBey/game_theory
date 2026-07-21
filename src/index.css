@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Koyu tema sınıf tabanlı: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Modül renkleri — her modülün kendi kimliği var ki gezinme sezgisel olsun. */
+  --color-mod-matrix: oklch(58% 0.22 295); /* mor   — klasik 2x2 */
+  --color-mod-ipd: oklch(62% 0.16 162); /* yeşil — turnuva */
+  --color-mod-evolution: oklch(72% 0.16 70); /* amber — evrimsel */
+  --color-mod-spatial: oklch(65% 0.16 235); /* mavi  — uzamsal */
+
+  /* Oyun anlamları — işbirliği/ihanet her modülde aynı renkle okunsun. */
+  --color-cooperate: oklch(64% 0.15 165);
+  --color-defect: oklch(62% 0.2 25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  /* Klavye ile gezinenler için görünür odak halkası. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-violet-500;
+  }
+}
