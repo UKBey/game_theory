@@ -3,6 +3,16 @@ import { strategyLibrary } from '@/engine/strategies/library'
 import { format, useI18n } from '@/i18n'
 import { useTournamentStore } from '@/state/tournamentStore'
 import { startTournament, TournamentCancelled, type TournamentRun } from '@/workers/tournamentClient'
+import {
+  RunIcon,
+  SetupIcon,
+  StopIcon,
+  StrategiesIcon,
+  TournamentIcon,
+  WarningIcon,
+} from '@/ui/components/icons'
+import { Button, Card, Field, SectionTitle } from '@/ui/components/primitives'
+import { cx, inputClass } from '@/ui/components/styles'
 import { RuleEditor } from './RuleEditor'
 import { TournamentResults } from './TournamentResults'
 
@@ -14,41 +24,44 @@ function StrategyPicker() {
   const clearAll = useTournamentStore((s) => s.clearAll)
 
   return (
-    <section className="space-y-2">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold">{t.tournament.strategies}</h2>
-        <span className="flex gap-2 text-sm">
-          <button type="button" onClick={selectAll} className="text-emerald-600 hover:underline dark:text-emerald-400">
-            {t.tournament.selectAll}
-          </button>
-          <button type="button" onClick={clearAll} className="text-slate-500 hover:underline dark:text-slate-400">
-            {t.tournament.clearAll}
-          </button>
+    <section>
+      <SectionTitle
+        icon={<StrategiesIcon className="size-4.5 text-slate-400" />}
+        action={
+          <span className="flex gap-1">
+            <Button onClick={selectAll}>{t.tournament.selectAll}</Button>
+            <Button onClick={clearAll}>{t.tournament.clearAll}</Button>
+          </span>
+        }
+      >
+        {t.tournament.strategies}
+        <span className="text-sm font-normal text-slate-500 tabular-nums dark:text-slate-400">
+          {selectedIds.length}/{strategyLibrary.length}
         </span>
-      </div>
+      </SectionTitle>
 
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {strategyLibrary.map((strategy) => {
           const checked = selectedIds.includes(strategy.id)
           return (
             <li key={strategy.id}>
               <label
-                className={[
+                className={cx(
                   'flex cursor-pointer gap-2.5 rounded-xl p-3 ring-1 transition-colors',
                   checked
-                    ? 'bg-emerald-50 ring-emerald-400 dark:bg-emerald-500/10 dark:ring-emerald-500/40'
-                    : 'bg-white ring-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:ring-slate-800 dark:hover:bg-slate-800/60',
-                ].join(' ')}
+                    ? 'bg-emerald-50 ring-emerald-300 dark:bg-emerald-500/10 dark:ring-emerald-500/30'
+                    : 'ring-slate-200 hover:bg-slate-50 dark:ring-slate-800 dark:hover:bg-slate-900',
+                )}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleStrategy(strategy.id)}
-                  className="mt-0.5 size-4 accent-emerald-600"
+                  className="mt-0.5 size-4 shrink-0 accent-emerald-600"
                 />
-                <span>
+                <span className="min-w-0">
                   <span className="block text-sm font-semibold">{resolve(strategy.nameKey)}</span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">
+                  <span className="block text-xs text-pretty text-slate-500 dark:text-slate-400">
                     {resolve(`strategies.${strategy.id}.description`)}
                   </span>
                 </span>
@@ -79,10 +92,7 @@ function NumberField({
   onChange: (value: number) => void
 }) {
   return (
-    <label className="flex flex-col gap-1">
-      <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-        {label}
-      </span>
+    <Field label={label} hint={hint} className="w-24">
       <input
         type="number"
         min={min}
@@ -94,10 +104,9 @@ function NumberField({
           if (!Number.isFinite(parsed)) return
           onChange(Math.min(max, Math.max(min, parsed)))
         }}
-        className="w-28 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm tabular-nums dark:border-slate-700 dark:bg-slate-900"
+        className={cx(inputClass, 'w-full tabular-nums')}
       />
-      {hint && <span className="max-w-40 text-xs text-slate-400 dark:text-slate-500">{hint}</span>}
-    </label>
+    </Field>
   )
 }
 
@@ -108,53 +117,58 @@ function Setup() {
   const setIncludeSelfPlay = useTournamentStore((s) => s.setIncludeSelfPlay)
 
   return (
-    <section className="space-y-3">
-      <h2 className="text-lg font-semibold">{t.tournament.setup}</h2>
-      <div className="flex flex-wrap gap-5">
-        {/* Üst sınırlar keyfi değil: tarayıcıda birkaç saniyede biten bir turnuvayı
-            garanti etmek için seçildi (bkz. PLAN.md, performans stratejisi). */}
-        <NumberField
-          label={t.tournament.rounds}
-          value={rounds}
-          min={1}
-          max={2000}
-          onChange={(value) => setParam('rounds', value)}
-        />
-        <NumberField
-          label={t.tournament.repetitions}
-          value={repetitions}
-          min={1}
-          max={200}
-          onChange={(value) => setParam('repetitions', value)}
-        />
-        <NumberField
-          label={t.tournament.noise}
-          hint={t.tournament.noiseHint}
-          value={noise}
-          min={0}
-          max={0.5}
-          step={0.01}
-          onChange={(value) => setParam('noise', value)}
-        />
-        <NumberField
-          label={t.tournament.seed}
-          hint={t.tournament.seedHint}
-          value={seed}
-          min={0}
-          max={999999}
-          onChange={(value) => setParam('seed', value)}
-        />
-      </div>
+    <section>
+      <SectionTitle icon={<SetupIcon className="size-4.5 text-slate-400" />}>
+        {t.tournament.setup}
+      </SectionTitle>
 
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={includeSelfPlay}
-          onChange={(event) => setIncludeSelfPlay(event.target.checked)}
-          className="size-4 accent-emerald-600"
-        />
-        {t.tournament.includeSelfPlay}
-      </label>
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-3">
+          {/* Üst sınırlar keyfi değil: tarayıcıda birkaç saniyede biten bir turnuvayı
+              garanti etmek için seçildi (bkz. PLAN.md, performans stratejisi). */}
+          <NumberField
+            label={t.tournament.rounds}
+            value={rounds}
+            min={1}
+            max={2000}
+            onChange={(value) => setParam('rounds', value)}
+          />
+          <NumberField
+            label={t.tournament.repetitions}
+            value={repetitions}
+            min={1}
+            max={200}
+            onChange={(value) => setParam('repetitions', value)}
+          />
+          <NumberField
+            label={t.tournament.noise}
+            hint={t.tournament.noiseHint}
+            value={noise}
+            min={0}
+            max={0.5}
+            step={0.01}
+            onChange={(value) => setParam('noise', value)}
+          />
+          <NumberField
+            label={t.tournament.seed}
+            hint={t.tournament.seedHint}
+            value={seed}
+            min={0}
+            max={999999}
+            onChange={(value) => setParam('seed', value)}
+          />
+        </div>
+
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={includeSelfPlay}
+            onChange={(event) => setIncludeSelfPlay(event.target.checked)}
+            className="size-4 accent-emerald-600"
+          />
+          {t.tournament.includeSelfPlay}
+        </label>
+      </div>
     </section>
   )
 }
@@ -174,6 +188,7 @@ export function TournamentModule() {
 
   const totalStrategies = store.selectedIds.length + store.customStrategies.length
   const canRun = totalStrategies >= 2 && status.kind !== 'running'
+  const isRunning = status.kind === 'running'
 
   const run = () => {
     if (!canRun) return
@@ -211,51 +226,55 @@ export function TournamentModule() {
       .finally(() => setRunner(null))
   }
 
-  const progress =
-    status.kind === 'running' && status.total > 0
-      ? Math.round((status.completed / status.total) * 100)
-      : 0
+  const progress = isRunning && status.total > 0 ? Math.round((status.completed / status.total) * 100) : 0
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <header className="space-y-1">
-        <h1 className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-emerald-600 sm:text-3xl dark:text-emerald-400">
+          <TournamentIcon className="size-6 sm:size-7" />
           {t.modules.ipd.title}
         </h1>
-        <p className="text-slate-600 dark:text-slate-300">{t.modules.ipd.summary}</p>
+        <p className="text-sm text-pretty text-slate-600 dark:text-slate-300">
+          {t.modules.ipd.summary}
+        </p>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        <StrategyPicker />
-        <div className="space-y-8">
-          <Setup />
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card>
+          <StrategyPicker />
+        </Card>
+        <div className="space-y-5">
+          <Card>
+            <Setup />
+          </Card>
           <RuleEditor />
         </div>
       </div>
 
-      <div className="space-y-2">
+      {/* Çalıştır çubuğu: mobilde alta yapışır ki uzun listeyi kaydırırken kaybolmasın. */}
+      <div className="sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-slate-200 bg-white/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-4 dark:border-slate-800 dark:bg-slate-950/90">
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
+          <Button
+            size="md"
             onClick={run}
             disabled={!canRun}
-            className="rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+            tone="bg-emerald-600 text-white hover:bg-emerald-700"
           >
-            {status.kind === 'running' ? t.tournament.running : t.tournament.run}
-          </button>
+            <RunIcon className="size-4" />
+            {isRunning ? t.tournament.running : t.tournament.run}
+          </Button>
 
-          {status.kind === 'running' && (
-            <button
-              type="button"
-              onClick={() => runner?.cancel()}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
-            >
+          {isRunning && (
+            <Button size="md" onClick={() => runner?.cancel()}>
+              <StopIcon className="size-4" />
               {t.tournament.cancel}
-            </button>
+            </Button>
           )}
 
           {totalStrategies < 2 && (
-            <span className="text-sm text-amber-600 dark:text-amber-400">
+            <span className="flex items-center gap-1.5 text-sm text-amber-600 dark:text-amber-400">
+              <WarningIcon className="size-4" />
               {t.tournament.needTwo}
             </span>
           )}
@@ -271,13 +290,13 @@ export function TournamentModule() {
           )}
         </div>
 
-        {status.kind === 'running' && (
+        {isRunning && (
           <div
             role="progressbar"
             aria-valuenow={progress}
             aria-valuemin={0}
             aria-valuemax={100}
-            className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+            className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
           >
             <div
               className="h-full rounded-full bg-emerald-500 transition-[width] duration-150"
@@ -290,8 +309,8 @@ export function TournamentModule() {
       {result ? (
         <TournamentResults result={result} />
       ) : (
-        status.kind !== 'running' && (
-          <p className="rounded-xl bg-slate-100 px-4 py-8 text-center text-sm text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+        !isRunning && (
+          <p className="rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
             {t.tournament.results.empty}
           </p>
         )

@@ -1,35 +1,35 @@
 import { format, useI18n } from '@/i18n'
+import { cx } from '@/ui/components/styles'
 import type { ModuleMeta } from './registry'
 
 /**
  * Henüz yazılmamış modüller için geçici ekran.
- *
- * Faz 0'da navigasyonun uçtan uca çalıştığını göstermek için var; her modül
- * kendi fazında gerçek içerikle değiştirilecek.
+ * Her modül kendi fazında gerçek içerikle değiştirilecek.
  */
 export function ModulePlaceholder({ module }: { module: ModuleMeta }) {
   const { t } = useI18n()
   const meta = t.modules[module.key]
+  const { Icon, accent } = module
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-12 text-center">
-      <div className="text-6xl" aria-hidden="true">
-        {module.icon}
-      </div>
+    <div className="mx-auto max-w-md space-y-5 py-12 text-center sm:py-20">
+      <span
+        className={cx('inline-flex rounded-2xl p-4 ring-1', accent.surface)}
+        aria-hidden="true"
+      >
+        <Icon className={cx('size-8', accent.text)} />
+      </span>
 
       <div className="space-y-2">
-        <h1 className={`text-3xl font-bold ${module.accent.text}`}>{meta.title}</h1>
-        <p className="text-slate-600 dark:text-slate-300">{meta.summary}</p>
+        <h1 className={cx('text-2xl font-bold', accent.text)}>{meta.title}</h1>
+        <p className="text-pretty text-slate-600 dark:text-slate-300">{meta.summary}</p>
       </div>
 
-      <div
-        className={`inline-flex flex-col gap-1 rounded-xl px-5 py-3 ring-1 ${module.accent.bg} ${module.accent.ring}`}
-      >
-        <span className="font-semibold">{t.common.comingSoon}</span>
-        <span className="text-sm text-slate-600 dark:text-slate-300">
-          {format(t.common.plannedFor, { phase: module.phase })}
-        </span>
-      </div>
+      <p className="text-sm text-slate-500 dark:text-slate-400">
+        <span className="font-medium">{t.common.comingSoon}</span>
+        {' · '}
+        {format(t.common.plannedFor, { phase: module.phase })}
+      </p>
     </div>
   )
 }

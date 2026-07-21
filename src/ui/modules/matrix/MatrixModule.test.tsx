@@ -26,7 +26,7 @@ describe('MatrixModule', () => {
     renderModule()
 
     // Tek denge (İhanet, İhanet) — analiz panelinde listelenir.
-    expect(screen.getByText('İhanet · İhanet')).toBeInTheDocument()
+    expect(screen.getByText('İhanet / İhanet')).toBeInTheDocument()
     // Dengenin Pareto optimal olmaması bu oyunun can alıcı noktası.
     expect(screen.getByText(/denge Pareto optimal değil/)).toBeInTheDocument()
     // Oyun simetrik olduğu için ihanet her iki oyuncu için de kesin baskındır.
@@ -56,7 +56,7 @@ describe('MatrixModule', () => {
     await user.clear(cell)
     await user.type(cell, '9')
 
-    expect(screen.getByText('İşbirliği · İşbirliği')).toBeInTheDocument()
+    expect(screen.getByText('İşbirliği / İşbirliği')).toBeInTheDocument()
     expect(useMatrixStore.getState().game.id).toBe('custom')
   })
 

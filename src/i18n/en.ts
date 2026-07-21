@@ -215,6 +215,8 @@ export const en = {
     language: 'Language',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
     notFound: 'Page not found',
     backHome: 'Back to home',
   },

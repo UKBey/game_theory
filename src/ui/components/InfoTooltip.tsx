@@ -1,7 +1,8 @@
 import { useId, useState, type ReactNode } from 'react'
+import { InfoIcon } from './icons'
 
 interface InfoTooltipProps {
-  /** Kısa kavram adı — altı noktalı çizgiyle işaretlenir. */
+  /** Kısa kavram adı. */
   term: ReactNode
   /** Açılan kutuda gösterilen açıklama. */
   explanation: ReactNode
@@ -11,8 +12,8 @@ interface InfoTooltipProps {
  * Kavram açıklama balonu.
  *
  * Platform eğitim odaklı olduğu için "Nash dengesi" gibi terimler her geçtikleri
- * yerde tıklanıp açıklanabilir olmalı. Hem hover hem odak/tıklama ile açılır ki
- * klavye ve dokunmatik kullanıcılar da erişebilsin.
+ * yerde açıklanabilir olmalı. Hem hover hem odak/tıklama ile açılır ki klavye ve
+ * dokunmatik kullanıcılar da erişebilsin.
  */
 export function InfoTooltip({ term, explanation }: InfoTooltipProps) {
   const [open, setOpen] = useState(false)
@@ -20,7 +21,7 @@ export function InfoTooltip({ term, explanation }: InfoTooltipProps) {
 
   return (
     <span
-      className="relative inline-block"
+      className="relative inline-flex items-center gap-1"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
@@ -34,16 +35,17 @@ export function InfoTooltip({ term, explanation }: InfoTooltipProps) {
         onKeyDown={(event) => {
           if (event.key === 'Escape') setOpen(false)
         }}
-        className="cursor-help border-b border-dotted border-violet-500 font-medium text-violet-700 dark:border-violet-400 dark:text-violet-300"
+        className="inline-flex cursor-help items-center gap-1 text-start"
       >
         {term}
+        <InfoIcon className="size-3.5 shrink-0 text-slate-400" />
       </button>
 
       {open && (
         <span
           id={tooltipId}
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-20 mb-2 w-64 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-sm leading-snug font-normal text-slate-100 shadow-lg dark:bg-slate-800 dark:ring-1 dark:ring-slate-700"
+          className="absolute bottom-full left-0 z-20 mb-1.5 w-60 rounded-xl bg-slate-900 px-3 py-2 text-xs leading-relaxed font-normal text-pretty text-slate-100 shadow-lg dark:bg-slate-800 dark:ring-1 dark:ring-slate-700"
         >
           {explanation}
         </span>

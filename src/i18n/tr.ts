@@ -211,6 +211,8 @@ export const tr: Dictionary = {
     language: 'Dil',
     lightMode: 'Açık temaya geç',
     darkMode: 'Koyu temaya geç',
+    openMenu: 'Menüyü aç',
+    closeMenu: 'Menüyü kapat',
     notFound: 'Sayfa bulunamadı',
     backHome: 'Ana sayfaya dön',
   },

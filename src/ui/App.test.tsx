@@ -35,7 +35,9 @@ describe('App', () => {
     await user.click(cards().getByRole('link', { name: /Uzamsal Oyunlar/ }))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Uzamsal Oyunlar' })).toBeInTheDocument()
-    expect(screen.getByText('Faz 3 için planlandı')).toBeInTheDocument()
+    // "Yakında · Faz 3 için planlandı" tek paragrafta iki metin düğümü olarak
+    // duruyor; tam eşleşme yerine kapsayan öğeyi arıyoruz.
+    expect(screen.getByText(/Faz 3 için planlandı/)).toBeInTheDocument()
   })
 
   it('dil değiştirince metinler İngilizceye döner ve <html lang> güncellenir', async () => {
@@ -48,6 +50,22 @@ describe('App', () => {
 
     expect(cards().getByRole('link', { name: /Spatial Games/ })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('mobil menü açılır ve sayfa değişince kapanır', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Kapalıyken tek gezinme var (masaüstü); açılınca ikincisi eklenir.
+    expect(screen.getAllByRole('navigation')).toHaveLength(1)
+
+    await user.click(screen.getByRole('button', { name: 'Menüyü aç' }))
+    const navs = screen.getAllByRole('navigation')
+    expect(navs).toHaveLength(2)
+
+    // Menüden bir modüle gidince menü kendiliğinden kapanmalı.
+    await user.click(within(navs[1]!).getByRole('link', { name: /Uzamsal/ }))
+    expect(screen.getAllByRole('navigation')).toHaveLength(1)
   })
 
   it('tema düğmesi <html> üzerindeki dark sınıfını açıp kapatır', async () => {
