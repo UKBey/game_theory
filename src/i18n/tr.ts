@@ -44,6 +44,18 @@ export const tr: Dictionary = {
     battleOfTheSexes: 'Cinsiyet Savaşı',
     matchingPennies: 'Eşleşen Kuruşlar',
   },
+  gameDescriptions: {
+    prisonersDilemma:
+      'İki şüpheli ayrı odalarda sorgulanır. Karşı taraf ne yaparsa yapsın ihanet daha çok kazandırır, bu yüzden ikisi de ihanet eder — ve ikisi de sussalardı olacağından kötü duruma düşer. Trajedi şu: tek kararlı sonuç, kimsenin istemediği sonuçtur.',
+    chicken:
+      'İki sürücü birbirine doğru hızlanır. Direksiyonu kıran itibar kaybeder, ama kimse kırmazsa ikisi de çarpışır. Tek bir doğru hamle yoktur — en iyi seçim, rakibin yapmayacağı hamledir.',
+    stagHunt:
+      'Geyiği birlikte avlamak herkesi doyurur, ama ancak iki taraf da sözünde durursa. Tek başına tavşan kovalamak güvenli ve küçük bir kazançtır. İki karşılıklı seçim de kararlıdır; sonucu belirleyen teşvikler değil, güvendir.',
+    battleOfTheSexes:
+      'Bir çift akşamı birlikte geçirmek ister ama farklı etkinlikleri tercih eder. Anlaşmak, dediğini yaptırmaktan önemlidir — yine de herkes kendi tercihinde anlaşmayı yeğler, böylece asıl mücadele uyuşmanın kendisi olur.',
+    matchingPennies:
+      'Bir oyuncu kuruşlar eşleşince, diğeri farklı olunca kazanır. Öngörülebilir her alışkanlık anında cezalandırılır, bu yüzden hiçbir saf strateji tutunamaz — tek kararlı oyun rastgele oynamaktır.',
+  },
   moves: {
     cooperate: 'İşbirliği',
     defect: 'İhanet',
@@ -114,12 +126,12 @@ export const tr: Dictionary = {
     strategies: 'Stratejiler',
     selectAll: 'Tümünü seç',
     clearAll: 'Temizle',
-    rounds: 'Maç başına tur',
+    rounds: 'Tur',
     repetitions: 'Tekrar',
     noise: 'Gürültü',
-    noiseHint: 'Bir hamlenin yanlışlıkla tersine dönme olasılığı.',
     seed: 'Tohum',
-    seedHint: 'Aynı tohum birebir aynı turnuvayı üretir.',
+    paramsHint:
+      'Her eşleşme bu kadar tur oynar, tekrarlanır ve ortalaması alınır. Gürültü, bir hamlenin yanlışlıkla tersine dönme olasılığıdır; aynı tohum aynı turnuvayı yeniden üretir.',
     includeSelfPlay: 'Kendi kopyasıyla da oynasın',
     run: 'Turnuvayı çalıştır',
     running: 'Çalışıyor…',

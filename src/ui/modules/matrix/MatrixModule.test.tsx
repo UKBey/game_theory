@@ -33,6 +33,24 @@ describe('MatrixModule', () => {
     expect(screen.getAllByText('İhanet kesin baskın')).toHaveLength(2)
   })
 
+  it('hazır oyunun mantığını anlatan açıklamayı gösterir, özel oyunda gizler', async () => {
+    const user = userEvent.setup()
+    renderModule()
+
+    expect(screen.getByText(/İki şüpheli ayrı odalarda sorgulanır/)).toBeInTheDocument()
+
+    await user.selectOptions(screen.getByRole('combobox'), 'stag-hunt')
+    expect(screen.getByText(/Geyiği birlikte avlamak/)).toBeInTheDocument()
+
+    // Kullanıcı matrisi değiştirince oyun "özel" olur; hazır oyunun hikâyesi
+    // artık geçerli olmayabilir, bu yüzden açıklama kaybolmalı.
+    const cell = screen.getByLabelText('Satır oyuncusu: Geyik / Geyik')
+    await user.clear(cell)
+    await user.type(cell, '7')
+
+    expect(screen.queryByText(/Geyiği birlikte avlamak/)).not.toBeInTheDocument()
+  })
+
   it('hazır oyun değiştirince analiz güncellenir', async () => {
     const user = userEvent.setup()
     renderModule()

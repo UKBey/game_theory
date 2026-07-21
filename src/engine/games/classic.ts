@@ -12,6 +12,7 @@ import type { NormalFormGame } from '../core/types'
 export const prisonersDilemma: NormalFormGame = {
   id: 'prisoners-dilemma',
   nameKey: 'games.prisonersDilemma',
+  descriptionKey: 'gameDescriptions.prisonersDilemma',
   rowMoves: ['moves.cooperate', 'moves.defect'],
   colMoves: ['moves.cooperate', 'moves.defect'],
   matrix: [
@@ -24,6 +25,7 @@ export const prisonersDilemma: NormalFormGame = {
 export const chicken: NormalFormGame = {
   id: 'chicken',
   nameKey: 'games.chicken',
+  descriptionKey: 'gameDescriptions.chicken',
   rowMoves: ['moves.swerve', 'moves.straight'],
   colMoves: ['moves.swerve', 'moves.straight'],
   matrix: [
@@ -36,6 +38,7 @@ export const chicken: NormalFormGame = {
 export const stagHunt: NormalFormGame = {
   id: 'stag-hunt',
   nameKey: 'games.stagHunt',
+  descriptionKey: 'gameDescriptions.stagHunt',
   rowMoves: ['moves.stag', 'moves.hare'],
   colMoves: ['moves.stag', 'moves.hare'],
   matrix: [
@@ -48,6 +51,7 @@ export const stagHunt: NormalFormGame = {
 export const battleOfTheSexes: NormalFormGame = {
   id: 'battle-of-the-sexes',
   nameKey: 'games.battleOfTheSexes',
+  descriptionKey: 'gameDescriptions.battleOfTheSexes',
   rowMoves: ['moves.opera', 'moves.football'],
   colMoves: ['moves.opera', 'moves.football'],
   matrix: [
@@ -60,6 +64,7 @@ export const battleOfTheSexes: NormalFormGame = {
 export const matchingPennies: NormalFormGame = {
   id: 'matching-pennies',
   nameKey: 'games.matchingPennies',
+  descriptionKey: 'gameDescriptions.matchingPennies',
   rowMoves: ['moves.heads', 'moves.tails'],
   colMoves: ['moves.heads', 'moves.tails'],
   matrix: [

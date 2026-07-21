@@ -31,6 +31,8 @@ export interface NormalFormGame {
   readonly id: string
   /** Çeviri anahtarı ya da doğrudan görünen ad. */
   readonly nameKey: string
+  /** Oyunun mantığını anlatan metnin çeviri anahtarı (hazır oyunlarda dolu). */
+  readonly descriptionKey?: string
   /** Satır oyuncusunun hamle etiketleri (çeviri anahtarı). */
   readonly rowMoves: readonly string[]
   /** Sütun oyuncusunun hamle etiketleri (çeviri anahtarı). */

@@ -47,6 +47,18 @@ export const en = {
     battleOfTheSexes: 'Battle of the Sexes',
     matchingPennies: 'Matching Pennies',
   },
+  gameDescriptions: {
+    prisonersDilemma:
+      'Two suspects are questioned in separate rooms. Betraying pays more whatever the other does, so both betray — and both end up worse off than if they had kept quiet. The tragedy: the only stable outcome is one nobody wants.',
+    chicken:
+      'Two drivers speed toward each other. Whoever swerves loses face, but if neither swerves they both crash. There is no single right move — the best choice is whatever the other player won’t do.',
+    stagHunt:
+      'Hunting a stag together feeds everyone, but only if both commit. Chasing a hare alone is safe and small. Both mutual choices are stable, so the outcome turns on trust rather than on incentives.',
+    battleOfTheSexes:
+      'A couple wants to spend the evening together but prefers different events. Agreeing matters more than getting your way — yet each would rather agree on their own favourite, so coordination itself becomes the contest.',
+    matchingPennies:
+      'One player wins when the coins match, the other when they differ. Any predictable habit is instantly punished, so no pure strategy survives — the only stable play is to randomise.',
+  },
   moves: {
     cooperate: 'Cooperate',
     defect: 'Defect',
@@ -118,12 +130,13 @@ export const en = {
     strategies: 'Strategies',
     selectAll: 'Select all',
     clearAll: 'Clear',
-    rounds: 'Rounds per match',
-    repetitions: 'Repetitions',
+    rounds: 'Rounds',
+    repetitions: 'Repeats',
     noise: 'Noise',
-    noiseHint: 'Chance that a move is flipped by mistake.',
     seed: 'Seed',
-    seedHint: 'Same seed reproduces exactly the same tournament.',
+    // Alanların altında tek satır: etiketler kısa kalsın, hizalama bozulmasın.
+    paramsHint:
+      'Every pair plays this many rounds, repeated and averaged. Noise is the chance a move flips by mistake; the same seed reproduces the same tournament.',
     includeSelfPlay: 'Play against a copy of itself',
     run: 'Run tournament',
     running: 'Running…',

@@ -76,7 +76,6 @@ function StrategyPicker() {
 
 function NumberField({
   label,
-  hint,
   value,
   min,
   max,
@@ -84,7 +83,6 @@ function NumberField({
   onChange,
 }: {
   label: string
-  hint?: string
   value: number
   min: number
   max: number
@@ -92,7 +90,7 @@ function NumberField({
   onChange: (value: number) => void
 }) {
   return (
-    <Field label={label} hint={hint} className="w-24">
+    <Field label={label}>
       <input
         type="number"
         min={min}
@@ -123,7 +121,9 @@ function Setup() {
       </SectionTitle>
 
       <div className="space-y-3">
-        <div className="flex flex-wrap gap-3">
+        {/* Izgara + tek kelimelik etiketler: etiket sarınca girdiler farklı
+            yüksekliklere kayıyordu. Açıklamalar alan başına değil, altta tek satır. */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {/* Üst sınırlar keyfi değil: tarayıcıda birkaç saniyede biten bir turnuvayı
               garanti etmek için seçildi (bkz. PLAN.md, performans stratejisi). */}
           <NumberField
@@ -142,7 +142,6 @@ function Setup() {
           />
           <NumberField
             label={t.tournament.noise}
-            hint={t.tournament.noiseHint}
             value={noise}
             min={0}
             max={0.5}
@@ -151,13 +150,16 @@ function Setup() {
           />
           <NumberField
             label={t.tournament.seed}
-            hint={t.tournament.seedHint}
             value={seed}
             min={0}
             max={999999}
             onChange={(value) => setParam('seed', value)}
           />
         </div>
+
+        <p className="text-xs leading-relaxed text-pretty text-slate-500 dark:text-slate-400">
+          {t.tournament.paramsHint}
+        </p>
 
         <label className="flex items-center gap-2 text-sm">
           <input
@@ -240,16 +242,17 @@ export function TournamentModule() {
         </p>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      {/* Setup dar ve kısa; strateji listesi ile yan yana konunca sağ sütun boş
+          kalıyordu. Tam genişlikte üstte durması hem hizayı hem dengeyi düzeltiyor. */}
+      <Card>
+        <Setup />
+      </Card>
+
+      <div className="grid items-start gap-5 lg:grid-cols-2">
         <Card>
           <StrategyPicker />
         </Card>
-        <div className="space-y-5">
-          <Card>
-            <Setup />
-          </Card>
-          <RuleEditor />
-        </div>
+        <RuleEditor />
       </div>
 
       {/* Çalıştır çubuğu: mobilde alta yapışır ki uzun listeyi kaydırırken kaybolmasın. */}

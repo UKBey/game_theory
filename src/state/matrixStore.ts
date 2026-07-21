@@ -5,11 +5,16 @@ import type { NormalFormGame, PayoffPair, PlayerId } from '@/engine/core/types'
 
 const CUSTOM_ID = 'custom'
 
-/** Kullanıcı matrisi değiştirdiğinde artık bir hazır oyun değildir. */
+/**
+ * Kullanıcı matrisi değiştirdiğinde artık bir hazır oyun değildir.
+ *
+ * Açıklama da düşer: "Mahkumun İkilemi" metni, ödemeleri değiştirilmiş bir
+ * matrisi artık doğru anlatmayabilir.
+ */
 function markCustom(game: NormalFormGame): NormalFormGame {
   return game.id === CUSTOM_ID
     ? game
-    : { ...game, id: CUSTOM_ID, nameKey: 'matrix.custom' }
+    : { ...game, id: CUSTOM_ID, nameKey: 'matrix.custom', descriptionKey: undefined }
 }
 
 function mapCell(

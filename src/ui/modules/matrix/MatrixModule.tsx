@@ -3,7 +3,14 @@ import { classicGames } from '@/engine/games/classic'
 import { analyzeGame } from '@/engine/solver'
 import { useI18n } from '@/i18n'
 import { useMatrixStore } from '@/state/matrixStore'
-import { AddIcon, MatrixIcon, ParetoIcon, RemoveIcon, ResetIcon } from '@/ui/components/icons'
+import {
+  AddIcon,
+  InfoIcon,
+  MatrixIcon,
+  ParetoIcon,
+  RemoveIcon,
+  ResetIcon,
+} from '@/ui/components/icons'
 import { Button, Card, Field } from '@/ui/components/primitives'
 import { cx, selectClass } from '@/ui/components/styles'
 import { AnalysisPanel } from './AnalysisPanel'
@@ -82,6 +89,26 @@ function Toolbar() {
   )
 }
 
+/**
+ * Seçili hazır oyunun mantığını anlatan not.
+ *
+ * Matris tek başına "neden bu oyun ilginç?" sorusunu cevaplamıyor; öğrenci
+ * sayıları görüyor ama hikâyeyi görmüyordu. Kullanıcı matrisi değiştirip oyun
+ * "özel" hâle gelince not kaybolur, çünkü artık o hikâyeyi anlatmıyor olabilir.
+ */
+function GameDescription() {
+  const { resolve } = useI18n()
+  const game = useMatrixStore((s) => s.game)
+  if (!game.descriptionKey) return null
+
+  return (
+    <p className="flex gap-2.5 rounded-xl bg-violet-50 px-3 py-2.5 text-sm leading-relaxed text-pretty text-slate-700 dark:bg-violet-500/10 dark:text-slate-300">
+      <InfoIcon className="mt-0.5 size-4 shrink-0 text-violet-500" />
+      {resolve(game.descriptionKey)}
+    </p>
+  )
+}
+
 function Legend() {
   const { t } = useI18n()
 
@@ -128,8 +155,9 @@ export function MatrixModule() {
         </p>
       </header>
 
-      <Card>
+      <Card className="space-y-3">
         <Toolbar />
+        <GameDescription />
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
