@@ -56,11 +56,62 @@ export const tr: Dictionary = {
     heads: 'Yazı',
     tails: 'Tura',
   },
+  matrix: {
+    presets: 'Hazır oyunlar',
+    custom: 'Özel oyun',
+    rowPlayer: 'Satır oyuncusu',
+    colPlayer: 'Sütun oyuncusu',
+    payoffOrder: 'Her hücrede önce satır oyuncusunun, sonra sütun oyuncusunun kazancı yazar.',
+    editHint: 'Herhangi bir sayıya ya da etikete tıklayıp değiştir — analiz anında güncellenir.',
+    addRow: 'Satır ekle',
+    removeRow: 'Satır sil',
+    addCol: 'Sütun ekle',
+    removeCol: 'Sütun sil',
+    reset: 'Sıfırla',
+    legend: {
+      title: 'Gösterim',
+      rowBest: 'Satır oyuncusunun en iyi tepkisi',
+      colBest: 'Sütun oyuncusunun en iyi tepkisi',
+      nash: 'Saf Nash dengesi (ikisi de en iyi tepki)',
+      pareto: 'Pareto optimal sonuç',
+    },
+    analysis: {
+      title: 'Analiz',
+      pureNash: 'Saf Nash dengeleri',
+      noPureNash: 'Saf Nash dengesi yok — aşağıdaki karma stratejiye bak.',
+      mixedNash: 'Karma strateji dengesi',
+      mixedPlays: '{player}, {move} hamlesini {probability} olasılıkla oynar',
+      expectedPayoff: 'Beklenen kazanç',
+      mixedNone: {
+        notTwoByTwo: 'Karma denge şimdilik yalnızca 2×2 oyunlar için hesaplanıyor.',
+        degenerate: 'Bu matriste kayıtsızlık denklemlerinin tek bir çözümü yok.',
+        outsideRange: 'Tam karma denge yok — bu oyunun dengesi saf stratejilerde.',
+      },
+      dominance: 'Baskınlık',
+      strictlyDominant: '{move} kesin baskın',
+      weaklyDominant: '{move} zayıf baskın',
+      dominatedMoves: 'Alt edilen: {moves}',
+      noDominance: 'Baskın strateji yok',
+      pareto: 'Pareto optimal sonuçlar',
+      nashNotPareto:
+        'Dikkat: denge Pareto optimal değil — herkes daha iyi durumda olabilirdi, ama kimse tek başına geçerek kazanamaz.',
+    },
+  },
   concepts: {
     nashEquilibrium: {
       term: 'Nash Dengesi',
       explanation:
         'Hiçbir oyuncunun tek başına hamlesini değiştirerek kendi kazancını artıramadığı strateji birleşimi.',
+    },
+    bestResponse: {
+      term: 'En İyi Tepki',
+      explanation:
+        'Rakibin yaptığı hamle verildiğinde, oyuncuya en yüksek kazancı sağlayan hamle.',
+    },
+    mixedStrategy: {
+      term: 'Karma Strateji',
+      explanation:
+        'Oyuncunun hep aynı hamleyi oynamak yerine, hamleler arasında sabit olasılıklarla rastgele seçim yapması.',
     },
     dominantStrategy: {
       term: 'Baskın Strateji',
