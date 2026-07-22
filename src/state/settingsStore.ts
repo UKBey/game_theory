@@ -20,10 +20,16 @@ function systemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-/** Tarayıcı diline göre başlangıç dili; Türkçe değilse İngilizce. */
+/**
+ * Tarayıcı diline göre başlangıç dili.
+ *
+ * Yalnızca ana dil koduna bakılıyor: `de-AT` de `de-DE` de Almanca sayılır.
+ * Desteklenmeyen bir dilde İngilizceye düşülür.
+ */
 function systemLanguage(): Language {
   if (typeof navigator === 'undefined') return 'en'
-  return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en'
+  const primary = navigator.language?.toLowerCase().split('-')[0]
+  return (['tr', 'en', 'de', 'ru'] as const).find((code) => code === primary) ?? 'en'
 }
 
 export const useSettingsStore = create<SettingsState>()(

@@ -47,26 +47,48 @@ describe('App', () => {
 
     expect(document.documentElement.lang).toBe('tr')
 
-    await user.click(screen.getByRole('button', { name: 'English' }))
+    // Dil seçici artık açılır menü: önce menüyü aç, sonra dili seç.
+    await user.click(screen.getByRole('button', { name: 'Dil' }))
+    await user.click(screen.getByRole('menuitemradio', { name: /English/ }))
 
     expect(cards().getByRole('link', { name: /Spatial Games/ })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
   })
 
-  it('dil anahtarı aktif dili işaretler ve tek tıkla geçiş yapar', async () => {
+  it('dil menüsü aktif dili işaretler ve dört dil sunar', async () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const turkish = screen.getByRole('button', { name: 'Türkçe' })
-    const english = screen.getByRole('button', { name: 'English' })
+    await user.click(screen.getByRole('button', { name: 'Dil' }))
 
-    expect(turkish).toHaveAttribute('aria-pressed', 'true')
-    expect(english).toHaveAttribute('aria-pressed', 'false')
+    const options = screen.getAllByRole('menuitemradio')
+    expect(options.map((option) => option.textContent)).toEqual([
+      'English',
+      'Türkçe',
+      'Deutsch',
+      'Русский',
+    ])
+    expect(screen.getByRole('menuitemradio', { name: /Türkçe/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
 
-    await user.click(english)
+    await user.click(screen.getByRole('menuitemradio', { name: /Deutsch/ }))
 
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
-    expect(useSettingsStore.getState().language).toBe('en')
+    expect(useSettingsStore.getState().language).toBe('de')
+    expect(document.documentElement.lang).toBe('de')
+    // Seçimden sonra menü kapanmalı.
+    expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
+  })
+
+  it('Rusça seçilince içerik Rusçaya döner', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Dil' }))
+    await user.click(screen.getByRole('menuitemradio', { name: /Русский/ }))
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Что такое теория игр?' })).toBeInTheDocument()
   })
 
   it('mobil menü açılır ve sayfa değişince kapanır', async () => {

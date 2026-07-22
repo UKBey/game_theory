@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { en } from './en'
 import { tr } from './tr'
-import { format, resolveKey } from './dictionaries'
+import {
+  dictionaries,
+  format,
+  languageCodes,
+  languageNames,
+  languageOrder,
+  resolveKey,
+} from './dictionaries'
 import { classicGames } from '@/engine/games/classic'
 
 /** Sözlükteki tüm yaprak anahtarları `a.b.c` biçiminde toplar. */
@@ -16,13 +23,39 @@ function leafKeys(node: unknown, prefix = ''): string[] {
 }
 
 describe('sözlükler', () => {
-  it('TR ve EN aynı anahtar kümesine sahip', () => {
-    expect(leafKeys(tr).sort()).toEqual(leafKeys(en).sort())
+  const reference = leafKeys(en).sort()
+
+  it.each(languageOrder)('%s sözlüğü referansla aynı anahtar kümesine sahip', (code) => {
+    expect(leafKeys(dictionaries[code]).sort()).toEqual(reference)
   })
 
-  it('hiçbir çeviri boş değil', () => {
-    const empty = leafKeys(tr).filter((key) => resolveKey(tr, key).trim() === '')
+  it.each(languageOrder)('%s sözlüğünde boş çeviri yok', (code) => {
+    const dict = dictionaries[code]
+    const empty = leafKeys(dict).filter((key) => resolveKey(dict, key).trim() === '')
     expect(empty).toEqual([])
+  })
+
+  it.each(languageOrder)('%s sözlüğünde yer tutucular korunmuş', (code) => {
+    // `{move}` gibi yer tutucular çeviride kaybolursa arayüzde boşluk kalır.
+    const dict = dictionaries[code]
+    const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort()
+
+    for (const key of reference) {
+      expect(placeholders(resolveKey(dict, key)), `${code}: ${key}`).toEqual(
+        placeholders(resolveKey(en, key)),
+      )
+    }
+  })
+
+  it('her dilin adı ve kodu tanımlı', () => {
+    for (const code of languageOrder) {
+      expect(languageNames[code]).toBeTruthy()
+      expect(languageCodes[code]).toHaveLength(2)
+    }
+  })
+
+  it('sıralama tüm dilleri tam olarak bir kez içerir', () => {
+    expect([...languageOrder].sort()).toEqual(Object.keys(dictionaries).sort())
   })
 })
 
@@ -38,14 +71,18 @@ describe('resolveKey', () => {
 })
 
 describe('engine ↔ i18n bağlantısı', () => {
-  it('her klasik oyunun adı ve hamle etiketleri iki dilde de karşılığı var', () => {
-    for (const game of classicGames) {
-      for (const key of [game.nameKey, ...game.rowMoves, ...game.colMoves]) {
-        expect(resolveKey(tr, key), `TR eksik: ${key}`).not.toBe(key)
-        expect(resolveKey(en, key), `EN eksik: ${key}`).not.toBe(key)
+  it.each(languageOrder)(
+    '%s dilinde her klasik oyunun adı ve hamle etiketleri karşılığı var',
+    (code) => {
+      const dict = dictionaries[code]
+      for (const game of classicGames) {
+        for (const key of [game.nameKey, ...game.rowMoves, ...game.colMoves]) {
+          // Çözülemeyen anahtar, anahtarın kendisini döndürür.
+          expect(resolveKey(dict, key), `${code}: eksik ${key}`).not.toBe(key)
+        }
       }
-    }
-  })
+    },
+  )
 })
 
 describe('format', () => {

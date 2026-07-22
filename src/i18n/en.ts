@@ -38,26 +38,26 @@ export const en = {
     hero: {
       eyebrow: 'Interactive introduction',
       heading: 'What is game theory?',
-      lead: 'Game theory studies decisions that depend on other people’s decisions. The moment your best move changes because of what someone else might do, you are in a game — and there is a way to think about it clearly.',
+      lead: 'Game theory studies decisions that depend on other people’s decisions. The moment your best move changes because of what someone else might do, you are in a game. There is a way to think about it clearly.',
       cta: 'Start with an example',
       skip: 'Take me to the tools',
     },
     core: {
       heading: 'The one idea behind all of it',
-      body: 'Most choices are simple: weigh the options, pick the one you like best. Some choices have a twist — the result also depends on what someone else picks at the same moment, and they are thinking about you while they decide.',
+      body: 'Most choices are simple: weigh the options, pick the one you like best. Some choices have a twist. The result also depends on what someone else picks at the same moment, and they are thinking about you while they decide.',
       exampleTitle: 'An everyday example',
-      exampleBody: 'You are picking a route to work. The motorway is faster — unless everyone else picks it too, in which case the back roads would have been better. Your best choice depends on their choices, and theirs depend on yours. Nobody is being clever or hostile; the situation itself is tangled.',
+      exampleBody: 'You are picking a route to work. The motorway is faster, unless everyone else picks it too. In that case the back roads would have been better. Your best choice depends on their choices, and theirs depend on yours. Nobody is being clever or hostile; the situation itself is tangled.',
       ingredientsTitle: 'Every game has three parts',
       players: 'Players',
-      playersBody: 'Whoever is making a choice. Two shops, two drivers, two countries — or thousands of people at once.',
+      playersBody: 'Whoever is making a choice. Two shops, two drivers, two countries, or thousands of people at once.',
       strategies: 'Strategies',
       strategiesBody: 'The options available to each player. Keep the price high or cut it. Cooperate or betray. Swerve or drive straight.',
       payoffs: 'Payoffs',
-      payoffsBody: 'How good each combination of choices turns out to be, for each player. We write these as numbers so they can be compared — higher is better.',
+      payoffsBody: 'How good each combination of choices turns out to be, for each player. We write these as numbers so they can be compared. Higher is better.',
     },
     demo: {
       heading: 'Play one yourself',
-      intro: 'Two shops on the same street sell the same thing. Each has to decide — without talking to the other — whether to keep prices high or cut them. Neither knows what the other will do.',
+      intro: 'Two shops on the same street sell the same thing. Each has to decide whether to keep prices high or cut them, without talking to the other. Neither knows what the other will do.',
       rulesTitle: 'How it pays off',
       ruleBoth: 'Both keep prices high: customers split evenly and both earn well. 3 points each.',
       ruleOneCuts: 'One cuts and the other does not: the cheaper shop takes almost everyone. 5 points to the one who cut, 0 to the other.',
@@ -71,13 +71,13 @@ export const en = {
       yourChoice: 'your choice',
       better: 'better for you',
       points: '{value} points',
-      insight: 'Notice what just happened: cutting prices pays you more in both cases. It does not matter what the other shop does — cutting is always your better move. In game theory that is called a dominant strategy, and it feels like an easy answer.',
+      insight: 'Notice what just happened: cutting prices pays you more in both cases. It does not matter what the other shop does. Cutting is always your better move. In game theory that is called a dominant strategy, and it feels like an easy answer.',
       revealPrompt: 'So what is the problem?',
       twistTitle: 'Here is the trap',
-      twistBody: 'The other shop is looking at exactly the same numbers and reaching exactly the same conclusion. So both of you cut. You each end up with 1 point — when you could each have had 3 by keeping prices high.',
-      twistClose: 'Nobody made a mistake. Each of you did the smartest thing available. And together you landed on an outcome you both dislike. This gap — between what is individually smart and what is collectively good — is what makes game theory worth studying.',
+      twistBody: 'The other shop is looking at exactly the same numbers and reaching exactly the same conclusion. So both of you cut. You each end up with 1 point, when you could each have had 3 by keeping prices high.',
+      twistClose: 'Nobody made a mistake. Each of you did the smartest thing available. And together you landed on an outcome you both dislike. This gap between what is individually smart and what is collectively good is what makes game theory worth studying.',
       nameTitle: 'This has a name',
-      nameBody: 'This exact structure is called the Prisoner’s Dilemma, after the version where two arrested suspects are questioned in separate rooms. It shows up in price wars, doping in sport, overfishing, arms races and climate negotiations — the story changes, the numbers do not.',
+      nameBody: 'This exact structure is called the Prisoner’s Dilemma, after the version where two arrested suspects are questioned in separate rooms. It shows up in price wars, doping in sport, overfishing, arms races and climate negotiations. The story changes, the numbers do not.',
       tryAgain: 'Try the other choice',
       openInMatrix: 'Open this game in the matrix tool',
     },
@@ -89,11 +89,11 @@ export const en = {
       strategyTitle: 'Strategy',
       strategyBody: 'A plan for what to do. It can be as simple as “always cut prices”, or a rule that reacts to history: “start friendly, then copy whatever they did last”.',
       dominantTitle: 'Dominant strategy',
-      dominantBody: 'A move that beats the alternatives no matter what the other player does. Cutting prices was dominant above. Most games do not have one — which is exactly why they are interesting.',
+      dominantBody: 'A move that beats the alternatives no matter what the other player does. Cutting prices was dominant above. Most games do not have one, which is exactly why they are interesting.',
       nashTitle: 'Nash equilibrium',
       nashBody: 'A combination of choices where nobody can improve their own result by changing only their own move. Both shops cutting is one: switching back alone would just cost you customers. It is a resting point, not necessarily a good one.',
       paretoTitle: 'Pareto optimality',
-      paretoBody: 'An outcome where you cannot make anyone better off without making someone else worse off. Both shops keeping prices high is Pareto optimal — and it is not an equilibrium. That mismatch is the whole drama.',
+      paretoBody: 'An outcome where you cannot make anyone better off without making someone else worse off. Both shops keeping prices high is Pareto optimal, and it is not an equilibrium. That mismatch is the whole drama.',
     },
     kinds: {
       heading: 'The same situation, asked four ways',
@@ -101,20 +101,20 @@ export const en = {
       onceTitle: 'Played once',
       onceBody: 'You meet, you choose, you never see each other again. Reputation cannot help you. This is where equilibria and dominance are easiest to see.',
       repeatedTitle: 'Played repeatedly',
-      repeatedBody: 'The same players meet again and again. Now betrayal has a future cost, and cooperation becomes possible — but only for strategies that respond to history.',
+      repeatedBody: 'The same players meet again and again. Now betrayal has a future cost, and cooperation becomes possible, but only for strategies that respond to history.',
       neighboursTitle: 'Played with neighbours',
       neighboursBody: 'Players sit on a grid and only meet whoever is nearby. Cooperators can survive by clustering together, even when betrayal pays more in every single encounter.',
       populationTitle: 'Played by a population',
-      populationBody: 'Forget individuals: track what share of a whole population uses each strategy. Successful strategies spread, unsuccessful ones die out — and sometimes nothing settles at all.',
+      populationBody: 'Forget individuals: track what share of a whole population uses each strategy. Successful strategies spread, unsuccessful ones die out, and sometimes nothing settles at all.',
     },
     reality: {
       heading: 'Where you have already met this',
       body: 'These are not thought experiments. Each one has the structure of a game you can build in the tools below.',
       pricing: 'Two airlines deciding whether to undercut each other on a route.',
-      traffic: 'Everyone choosing the route that is fastest — until everyone chooses it.',
+      traffic: 'Everyone choosing the route that is fastest, until everyone chooses it.',
       vaccine: 'Vaccination: safest for you if everyone else does it and you skip.',
       climate: 'Countries cutting emissions: costly alone, valuable only together.',
-      queue: 'Standing up at a concert to see better — until everyone stands and nobody sees better.',
+      queue: 'Standing up at a concert to see better, until everyone stands and nobody sees better.',
       trust: 'Splitting housework, sharing credit, agreeing who calls first after an argument.',
     },
     next: {
@@ -131,15 +131,15 @@ export const en = {
   },
   gameDescriptions: {
     prisonersDilemma:
-      'Two suspects are questioned in separate rooms. Betraying pays more whatever the other does, so both betray — and both end up worse off than if they had kept quiet. The tragedy: the only stable outcome is one nobody wants.',
+      'Two suspects are questioned in separate rooms. Betraying pays more whatever the other does, so both betray, and both end up worse off than if they had kept quiet. The tragedy: the only stable outcome is one nobody wants.',
     chicken:
-      'Two drivers speed toward each other. Whoever swerves loses face, but if neither swerves they both crash. There is no single right move — the best choice is whatever the other player won’t do.',
+      'Two drivers speed toward each other. Whoever swerves loses face, but if neither swerves they both crash. There is no single right move. The best choice is whatever the other player will not do.',
     stagHunt:
       'Hunting a stag together feeds everyone, but only if both commit. Chasing a hare alone is safe and small. Both mutual choices are stable, so the outcome turns on trust rather than on incentives.',
     battleOfTheSexes:
-      'A couple wants to spend the evening together but prefers different events. Agreeing matters more than getting your way — yet each would rather agree on their own favourite, so coordination itself becomes the contest.',
+      'A couple wants to spend the evening together but prefers different events. Agreeing matters more than getting your way, yet each would rather agree on their own favourite, so coordination itself becomes the contest.',
     matchingPennies:
-      'One player wins when the coins match, the other when they differ. Any predictable habit is instantly punished, so no pure strategy survives — the only stable play is to randomise.',
+      'One player wins when the coins match, the other when they differ. Any predictable habit is instantly punished, so no pure strategy survives. The only stable play is to randomise.',
   },
   moves: {
     cooperate: 'Cooperate',
@@ -159,7 +159,7 @@ export const en = {
     rowPlayer: 'Row player',
     colPlayer: 'Column player',
     payoffOrder: 'Each cell shows the row player’s payoff first, then the column player’s.',
-    editHint: 'Click any number or label to edit it — the analysis updates instantly.',
+    editHint: 'Click any number or label to edit it. The analysis updates instantly.',
     addRow: 'Add row',
     removeRow: 'Remove row',
     addCol: 'Add column',
@@ -175,7 +175,7 @@ export const en = {
     analysis: {
       title: 'Analysis',
       pureNash: 'Pure Nash equilibria',
-      noPureNash: 'No pure Nash equilibrium — look at the mixed strategy below.',
+      noPureNash: 'No pure Nash equilibrium. Look at the mixed strategy below.',
       mixedNash: 'Mixed strategy equilibrium',
       mixedPlays: '{player} plays {move} with probability {probability}',
       expectedPayoff: 'Expected payoff',
@@ -183,7 +183,7 @@ export const en = {
         notTwoByTwo: 'Mixed equilibria are currently computed for 2×2 games only.',
         degenerate: 'The indifference equations have no unique solution for this matrix.',
         outsideRange:
-          'No fully mixed equilibrium exists here — the equilibrium is in pure strategies.',
+          'No fully mixed equilibrium exists here. The equilibrium is in pure strategies.',
       },
       dominance: 'Dominance',
       strictlyDominant: '{move} is strictly dominant',
@@ -192,20 +192,20 @@ export const en = {
       noDominance: 'No dominant strategy',
       pareto: 'Pareto optimal outcomes',
       nashNotPareto:
-        'Note: the equilibrium is not Pareto optimal — everyone could do better, yet no one gains by moving alone.',
+        'Note: the equilibrium is not Pareto optimal. Everyone could do better, yet no one gains by moving alone.',
     },
   },
   strategies: {
     titForTat: { name: 'Tit for Tat', description: 'Cooperate first, then copy the opponent’s last move.' },
     alwaysCooperate: { name: 'Always Cooperate', description: 'Never defects, whatever happens.' },
     alwaysDefect: { name: 'Always Defect', description: 'Never cooperates, whatever happens.' },
-    grudger: { name: 'Grudger', description: 'Cooperates until betrayed once — then defects forever.' },
+    grudger: { name: 'Grudger', description: 'Cooperates until betrayed once, then defects forever.' },
     pavlov: { name: 'Pavlov', description: 'Win-stay, lose-shift: repeats a move that paid off, switches otherwise.' },
     titForTwoTats: { name: 'Tit for Two Tats', description: 'Retaliates only after two defections in a row.' },
     generousTitForTat: { name: 'Generous Tit for Tat', description: 'Like Tit for Tat, but forgives one defection in ten.' },
     suspiciousTitForTat: { name: 'Suspicious Tit for Tat', description: 'Tit for Tat that opens with a defection.' },
     alternator: { name: 'Alternator', description: 'Alternates between cooperating and defecting.' },
-    random: { name: 'Random', description: 'Coin flip every round — a baseline for comparison.' },
+    random: { name: 'Random', description: 'Coin flip every round, a baseline for comparison.' },
   },
   traits: {
     nice: 'Nice',
@@ -213,7 +213,7 @@ export const en = {
     forgiving: 'Forgiving',
     aggressive: 'Aggressive',
     random: 'Random',
-    hint: 'Axelrod found that almost every winning strategy was nice — it never defected first.',
+    hint: 'Axelrod found that almost every winning strategy was nice. It never defected first.',
   },
   tournament: {
     setup: 'Setup',
@@ -251,7 +251,7 @@ export const en = {
   },
   evolution: {
     intro:
-      'A whole population, not two players. Each strategy’s share grows when it earns more than the population average — winners reproduce, losers fade.',
+      'A whole population, not two players. Each strategy’s share grows when it earns more than the population average. Winners reproduce, losers fade.',
     source: 'Population of',
     sources: { game: 'Classic game', ecology: 'Tournament strategies' },
     game: 'Game',
@@ -273,7 +273,7 @@ export const en = {
       none: 'No strategy is evolutionarily stable on its own.',
       mixedStable: 'Stable mix: {strategy} settles at {share}',
       mixedUnstable:
-        'Tipping point at {share} {strategy} — the population falls to one side or the other.',
+        'Tipping point at {share} {strategy}. The population falls to one side or the other.',
       onlyPairs: 'Mixed equilibria are computed for two-strategy games.',
     },
     phase: {
@@ -284,16 +284,16 @@ export const en = {
       unsupported: 'The portrait is drawn for two- and three-strategy games.',
     },
     games: {
-      hawkDoveName: 'Hawk–Dove',
+      hawkDoveName: 'Hawk-Dove',
       hawkDove:
-        'Hawks escalate, doves back down. Hawks thrive while rare and destroy each other when common, so neither type wins outright — the population settles at a mix.',
+        'Hawks escalate, doves back down. Hawks thrive while rare and destroy each other when common, so neither type wins outright. The population settles at a mix.',
       prisonersDilemma:
         'Defection earns more against anything, so its share only grows. Cooperation cannot survive without some structure protecting it.',
       stagHunt:
         'Both pure populations are stable. The interior point is not a resting place but a threshold: start above it and trust wins, below it and caution does.',
-      rockPaperScissorsName: 'Rock–Paper–Scissors',
+      rockPaperScissorsName: 'Rock-Paper-Scissors',
       rockPaperScissors:
-        'Every strategy beats one and loses to another, so nothing is stable. The population never settles — it circles forever.',
+        'Every strategy beats one and loses to another, so nothing is stable. The population never settles. It circles forever.',
     },
     moves: {
       hawk: 'Hawk',
@@ -305,7 +305,7 @@ export const en = {
   },
   spatial: {
     intro:
-      'Every cell plays the Prisoner’s Dilemma with its neighbours, then copies whoever scored best nearby. Cooperation has no global protection here — it survives only by forming clusters.',
+      'Every cell plays the Prisoner’s Dilemma with its neighbours, then copies whoever scored best nearby. Cooperation has no global protection here. It survives only by forming clusters.',
     controls: 'Controls',
     play: 'Play',
     pause: 'Pause',
@@ -338,7 +338,7 @@ export const en = {
   },
   rules: {
     title: 'Custom strategies',
-    intro: 'Build a strategy from ordered rules — the first matching rule wins.',
+    intro: 'Build a strategy from ordered rules. The first matching rule wins.',
     add: 'New strategy',
     addRule: 'Add rule',
     removeRule: 'Remove rule',
@@ -402,7 +402,7 @@ export const en = {
     action: 'Share',
     hint: 'Copies a link that reproduces this exact experiment.',
     copied: 'Link copied',
-    failed: 'Copy failed — the link is in the address bar',
+    failed: 'Copy failed. The link is in the address bar',
   },
   common: {
     theme: 'Theme',

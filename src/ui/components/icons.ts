@@ -46,4 +46,5 @@ export {
   Sparkles as NewIcon,
   Info as InfoIcon,
   Link2 as ShareIcon,
+  ChevronDown as ExpandIcon,
 } from 'lucide-react'

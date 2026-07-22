@@ -1,21 +1,21 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { languageNames, useI18n, type Language } from '@/i18n'
+import { languageCodes, languageNames, languageOrder, useI18n, type Language } from '@/i18n'
 import { runThemeTransition } from '@/lib/themeTransition'
 import { useSettingsStore } from '@/state/settingsStore'
 import {
   BrandIcon,
+  CheckIcon,
   CloseIcon,
   DarkModeIcon,
+  ExpandIcon,
+  LanguageIcon,
   LightModeIcon,
   MenuIcon,
 } from '@/ui/components/icons'
 import { IconButton } from '@/ui/components/primitives'
 import { cx } from '@/ui/components/styles'
 import { MODULES } from '@/ui/modules/registry'
-
-/** Dil kodlari; iki harf, hem dugmede hem de erisim etiketinde tutarli. */
-const LANGUAGE_CODES: Record<Language, string> = { tr: 'TR', en: 'EN' }
 
 function ThemeToggle() {
   const { t } = useI18n()
@@ -48,43 +48,76 @@ function ThemeToggle() {
 }
 
 /**
- * Dil anahtari.
+ * Dil seçici.
  *
- * Onceden acilir liste vardi; iki secenek icin hem fazlaydi hem de her
- * tarayicida farkli gorunuyordu. Iki bolmeli anahtar tek tikla gecis sagliyor ve
- * hangi dilde olundugu bakar bakmaz belli oluyor.
+ * İki dil varken yan yana iki düğme yetiyordu; dört dille bu, başlığın dar
+ * ekrandaki yerini yiyor. Açılır menü sabit genişlikte kalıyor ve dil sayısı
+ * arttıkça büyümüyor. Düğmede iki harflik kod, listede dilin kendi adı görünür.
  */
-function LanguageToggle() {
+function LanguageMenu() {
   const { lang, setLang, t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  const choose = (code: Language) => {
+    setLang(code)
+    setOpen(false)
+  }
 
   return (
     <div
-      role="group"
-      aria-label={t.common.language}
-      className="flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800"
+      ref={containerRef}
+      className="relative"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setOpen(false)
+      }}
+      onBlur={(event) => {
+        // Odak menünün içindeki başka bir düğmeye geçtiyse açık kalmalı.
+        if (!containerRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false)
+      }}
     >
-      {(Object.keys(LANGUAGE_CODES) as Language[]).map((code) => {
-        const active = code === lang
-        return (
-          <button
-            key={code}
-            type="button"
-            onClick={() => setLang(code)}
-            aria-pressed={active}
-            // Gorunen metin iki harf; tam ad ekran okuyucu ve ipucu icin.
-            aria-label={languageNames[code]}
-            title={languageNames[code]}
-            className={cx(
-              'rounded-md px-2 py-1 text-xs font-semibold transition-colors',
-              active
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-slate-100'
-                : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',
-            )}
-          >
-            {LANGUAGE_CODES[code]}
-          </button>
-        )
-      })}
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={t.common.language}
+        onClick={() => setOpen((value) => !value)}
+        className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+      >
+        <LanguageIcon className="size-4" />
+        {languageCodes[lang]}
+        <ExpandIcon className={cx('size-3.5 transition-transform', open && 'rotate-180')} />
+      </button>
+
+      {open && (
+        <ul
+          role="menu"
+          className="absolute end-0 top-full z-40 mt-1 min-w-36 rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+        >
+          {languageOrder.map((code) => {
+            const active = code === lang
+            return (
+              <li key={code}>
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={active}
+                  onClick={() => choose(code)}
+                  className={cx(
+                    'flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-sm transition-colors',
+                    active
+                      ? 'font-semibold text-violet-700 dark:text-violet-400'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+                  )}
+                >
+                  {languageNames[code]}
+                  {active && <CheckIcon className="size-4" />}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </div>
   )
 }
@@ -125,7 +158,7 @@ export function Header() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5">
-          <LanguageToggle />
+          <LanguageMenu />
           <ThemeToggle />
           <IconButton
             label={menuOpen ? t.common.closeMenu : t.common.openMenu}

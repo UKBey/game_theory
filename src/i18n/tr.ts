@@ -35,26 +35,26 @@ export const tr: Dictionary = {
     hero: {
       eyebrow: 'Etkileşimli giriş',
       heading: 'Oyun teorisi nedir?',
-      lead: 'Oyun teorisi, başkalarının kararlarına bağlı kararları inceler. En iyi hamlenin, karşındakinin ne yapabileceğine göre değiştiği an bir oyunun içindesindir — ve bunu berrak biçimde düşünmenin bir yolu vardır.',
+      lead: 'Oyun teorisi, başkalarının kararlarına bağlı kararları inceler. En iyi hamlenin, karşındakinin ne yapabileceğine göre değiştiği an bir oyunun içindesindir. Bunu berrak biçimde düşünmenin bir yolu vardır.',
       cta: 'Bir örnekle başla',
       skip: 'Doğrudan araçlara git',
     },
     core: {
       heading: 'Her şeyin altındaki tek fikir',
-      body: 'Çoğu seçim basittir: seçenekleri tartarsın, en beğendiğini alırsın. Bazı seçimlerde ise bir kıvrım vardır — sonuç, aynı anda başkasının ne seçtiğine de bağlıdır ve o da karar verirken seni düşünmektedir.',
+      body: 'Çoğu seçim basittir: seçenekleri tartarsın, en beğendiğini alırsın. Bazı seçimlerde ise bir kıvrım vardır. Sonuç, aynı anda başkasının ne seçtiğine de bağlıdır ve o da karar verirken seni düşünmektedir.',
       exampleTitle: 'Günlük bir örnek',
-      exampleBody: 'İşe giderken yol seçiyorsun. Otoyol daha hızlı — tabii herkes onu seçmezse; seçerse ara yollar daha iyi olurdu. Senin en iyi seçimin onlarınkine, onlarınki de seninkine bağlı. Kimse kurnazlık ya da düşmanlık yapmıyor; durumun kendisi düğümlü.',
+      exampleBody: 'İşe giderken yol seçiyorsun. Otoyol daha hızlı, tabii herkes onu seçmezse. Seçerse ara yollar daha iyi olurdu. Senin en iyi seçimin onlarınkine, onlarınki de seninkine bağlı. Kimse kurnazlık ya da düşmanlık yapmıyor; durumun kendisi düğümlü.',
       ingredientsTitle: 'Her oyunun üç parçası vardır',
       players: 'Oyuncular',
-      playersBody: 'Seçim yapan herkes. İki dükkân, iki sürücü, iki ülke — ya da aynı anda binlerce insan.',
+      playersBody: 'Seçim yapan herkes. İki dükkân, iki sürücü, iki ülke ya da aynı anda binlerce insan.',
       strategies: 'Stratejiler',
       strategiesBody: 'Her oyuncunun elindeki seçenekler. Fiyatı yüksek tutmak ya da kırmak. İşbirliği ya da ihanet. Direksiyonu kırmak ya da devam etmek.',
       payoffs: 'Ödemeler',
-      payoffsBody: 'Her seçim birleşiminin her oyuncu için ne kadar iyi olduğu. Karşılaştırabilmek için sayıyla yazarız — yüksek olan iyidir.',
+      payoffsBody: 'Her seçim birleşiminin her oyuncu için ne kadar iyi olduğu. Karşılaştırabilmek için sayıyla yazarız. Yüksek olan iyidir.',
     },
     demo: {
       heading: 'Bir tanesini sen oyna',
-      intro: 'Aynı sokakta iki dükkân aynı şeyi satıyor. Her biri — birbiriyle konuşmadan — fiyatı yüksek mi tutacağına yoksa kıracağına mı karar vermek zorunda. İkisi de diğerinin ne yapacağını bilmiyor.',
+      intro: 'Aynı sokakta iki dükkân aynı şeyi satıyor. Her biri, birbiriyle konuşmadan, fiyatı yüksek mi tutacağına yoksa kıracağına mı karar vermek zorunda. İkisi de diğerinin ne yapacağını bilmiyor.',
       rulesTitle: 'Kazançlar nasıl',
       ruleBoth: 'İkisi de fiyatı yüksek tutarsa: müşteri eşit bölünür, ikisi de iyi kazanır. Her birine 3 puan.',
       ruleOneCuts: 'Biri kırar, diğeri kırmazsa: ucuz olan neredeyse herkesi alır. Kırana 5, diğerine 0 puan.',
@@ -68,13 +68,13 @@ export const tr: Dictionary = {
       yourChoice: 'senin seçimin',
       better: 'senin için daha iyi',
       points: '{value} puan',
-      insight: 'Az önce olana dikkat et: fiyatı kırmak her iki durumda da sana daha çok kazandırıyor. Diğer dükkânın ne yaptığı hiç fark etmiyor — kırmak her zaman senin daha iyi hamlen. Oyun teorisinde buna baskın strateji denir ve kolay bir cevap gibi görünür.',
+      insight: 'Az önce olana dikkat et: fiyatı kırmak her iki durumda da sana daha çok kazandırıyor. Diğer dükkânın ne yaptığı hiç fark etmiyor. Kırmak her zaman senin daha iyi hamlen. Oyun teorisinde buna baskın strateji denir ve kolay bir cevap gibi görünür.',
       revealPrompt: 'Peki sorun nerede?',
       twistTitle: 'İşte tuzak',
-      twistBody: 'Diğer dükkân da tam olarak aynı sayılara bakıyor ve tam olarak aynı sonuca varıyor. Böylece ikiniz de kırıyorsunuz. Her biriniz 1 puanla kalıyorsunuz — oysa fiyatı yüksek tutsanız her biriniz 3 puan alacaktınız.',
+      twistBody: 'Diğer dükkân da tam olarak aynı sayılara bakıyor ve tam olarak aynı sonuca varıyor. Böylece ikiniz de kırıyorsunuz. Her biriniz 1 puanla kalıyorsunuz; oysa fiyatı yüksek tutsanız her biriniz 3 puan alacaktınız.',
       twistClose: 'Kimse hata yapmadı. Her biriniz elindeki en akıllıca şeyi yaptınız. Ve birlikte, ikinizin de sevmediği bir sonuca vardınız. Bireysel olarak akıllıca olanla toplu olarak iyi olan arasındaki bu açık, oyun teorisini uğraşmaya değer kılan şeydir.',
       nameTitle: 'Bunun bir adı var',
-      nameBody: 'Bu yapıya Mahkumun İkilemi denir; adı, iki şüphelinin ayrı odalarda sorgulandığı versiyondan gelir. Fiyat savaşlarında, sporda dopingde, aşırı avlanmada, silahlanma yarışlarında ve iklim müzakerelerinde karşına çıkar — hikâye değişir, sayılar değişmez.',
+      nameBody: 'Bu yapıya Mahkumun İkilemi denir; adı, iki şüphelinin ayrı odalarda sorgulandığı versiyondan gelir. Fiyat savaşlarında, sporda dopingde, aşırı avlanmada, silahlanma yarışlarında ve iklim müzakerelerinde karşına çıkar. Hikâye değişir, sayılar değişmez.',
       tryAgain: 'Diğer seçeneği dene',
       openInMatrix: 'Bu oyunu matris aracında aç',
     },
@@ -86,11 +86,11 @@ export const tr: Dictionary = {
       strategyTitle: 'Strateji',
       strategyBody: 'Ne yapılacağına dair plan. “Her zaman fiyat kır” kadar basit olabilir ya da geçmişe tepki veren bir kural: “dostça başla, sonra son yaptıklarını taklit et”.',
       dominantTitle: 'Baskın strateji',
-      dominantBody: 'Diğer oyuncu ne yaparsa yapsın alternatiflerini yenen hamle. Yukarıda fiyat kırmak baskındı. Çoğu oyunda böyle bir hamle yoktur — zaten onları ilginç kılan da budur.',
+      dominantBody: 'Diğer oyuncu ne yaparsa yapsın alternatiflerini yenen hamle. Yukarıda fiyat kırmak baskındı. Çoğu oyunda böyle bir hamle yoktur; zaten onları ilginç kılan da budur.',
       nashTitle: 'Nash dengesi',
       nashBody: 'Hiç kimsenin yalnızca kendi hamlesini değiştirerek kendi sonucunu iyileştiremediği seçim birleşimi. İki dükkânın da fiyat kırması bunlardan biri: tek başına geri dönmek sana yalnızca müşteri kaybettirir. Bir durak noktasıdır, illa iyi bir nokta değil.',
       paretoTitle: 'Pareto optimalliği',
-      paretoBody: 'Birini kötüleştirmeden hiç kimsenin durumunu iyileştiremediğin sonuç. İki dükkânın da fiyatı yüksek tutması Pareto optimaldir — ve bir denge değildir. Bütün dram bu uyumsuzlukta.',
+      paretoBody: 'Birini kötüleştirmeden hiç kimsenin durumunu iyileştiremediğin sonuç. İki dükkânın da fiyatı yüksek tutması Pareto optimaldir, ama bir denge değildir. Bütün dram bu uyumsuzlukta.',
     },
     kinds: {
       heading: 'Aynı durum, dört farklı soru',
@@ -98,20 +98,20 @@ export const tr: Dictionary = {
       onceTitle: 'Tek seferlik',
       onceBody: 'Karşılaşırsın, seçersin, bir daha hiç görüşmezsiniz. İtibarın işine yaramaz. Dengeleri ve baskınlığı en net burada görürsün.',
       repeatedTitle: 'Yinelenen',
-      repeatedBody: 'Aynı oyuncular tekrar tekrar karşılaşır. Artık ihanetin geleceğe dönük bir bedeli var ve işbirliği mümkün hâle gelir — ama yalnızca geçmişe tepki veren stratejiler için.',
+      repeatedBody: 'Aynı oyuncular tekrar tekrar karşılaşır. Artık ihanetin geleceğe dönük bir bedeli var ve işbirliği mümkün hâle gelir, ama yalnızca geçmişe tepki veren stratejiler için.',
       neighboursTitle: 'Komşularla',
-      neighboursBody: 'Oyuncular bir ızgarada oturur ve yalnızca yakınındakilerle karşılaşır. İşbirlikçiler kümelenerek hayatta kalabilir — her tek karşılaşmada ihanet daha çok kazandırsa bile.',
+      neighboursBody: 'Oyuncular bir ızgarada oturur ve yalnızca yakınındakilerle karşılaşır. İşbirlikçiler kümelenerek hayatta kalabilir; her tek karşılaşmada ihanet daha çok kazandırsa bile.',
       populationTitle: 'Bütün bir popülasyonla',
-      populationBody: 'Bireyleri unut: bütün bir popülasyonun ne kadarının hangi stratejiyi kullandığını izle. Başarılı stratejiler yayılır, başarısızlar tükenir — bazen de hiçbir şey durulmaz.',
+      populationBody: 'Bireyleri unut: bütün bir popülasyonun ne kadarının hangi stratejiyi kullandığını izle. Başarılı stratejiler yayılır, başarısızlar tükenir, bazen de hiçbir şey durulmaz.',
     },
     reality: {
       heading: 'Bunlarla zaten karşılaştın',
       body: 'Bunlar düşünce deneyi değil. Her birinin, aşağıdaki araçlarda kurabileceğin bir oyunun yapısı var.',
       pricing: 'İki havayolunun bir hatta birbirinin altına inip inmeyeceğine karar vermesi.',
-      traffic: 'Herkesin en hızlı yolu seçmesi — herkes onu seçene kadar.',
+      traffic: 'Herkesin en hızlı yolu seçmesi, herkes onu seçene kadar.',
       vaccine: 'Aşı: herkes olurken senin olmaman senin için en güvenlisidir.',
       climate: 'Ülkelerin emisyon azaltması: tek başına maliyetli, yalnızca birlikte değerli.',
-      queue: 'Konserde daha iyi görmek için ayağa kalkmak — herkes kalkıp kimse daha iyi göremeyene kadar.',
+      queue: 'Konserde daha iyi görmek için ayağa kalkmak, herkes kalkıp kimse daha iyi göremeyene kadar.',
       trust: 'Ev işlerini paylaşmak, emeği bölüşmek, kavgadan sonra kimin önce arayacağına karar vermek.',
     },
     next: {
@@ -128,15 +128,15 @@ export const tr: Dictionary = {
   },
   gameDescriptions: {
     prisonersDilemma:
-      'İki şüpheli ayrı odalarda sorgulanır. Karşı taraf ne yaparsa yapsın ihanet daha çok kazandırır, bu yüzden ikisi de ihanet eder — ve ikisi de sussalardı olacağından kötü duruma düşer. Trajedi şu: tek kararlı sonuç, kimsenin istemediği sonuçtur.',
+      'İki şüpheli ayrı odalarda sorgulanır. Karşı taraf ne yaparsa yapsın ihanet daha çok kazandırır, bu yüzden ikisi de ihanet eder ve ikisi de sussalardı olacağından kötü duruma düşer. Trajedi şu: tek kararlı sonuç, kimsenin istemediği sonuçtur.',
     chicken:
-      'İki sürücü birbirine doğru hızlanır. Direksiyonu kıran itibar kaybeder, ama kimse kırmazsa ikisi de çarpışır. Tek bir doğru hamle yoktur — en iyi seçim, rakibin yapmayacağı hamledir.',
+      'İki sürücü birbirine doğru hızlanır. Direksiyonu kıran itibar kaybeder, ama kimse kırmazsa ikisi de çarpışır. Tek bir doğru hamle yoktur. En iyi seçim, rakibin yapmayacağı hamledir.',
     stagHunt:
       'Geyiği birlikte avlamak herkesi doyurur, ama ancak iki taraf da sözünde durursa. Tek başına tavşan kovalamak güvenli ve küçük bir kazançtır. İki karşılıklı seçim de kararlıdır; sonucu belirleyen teşvikler değil, güvendir.',
     battleOfTheSexes:
-      'Bir çift akşamı birlikte geçirmek ister ama farklı etkinlikleri tercih eder. Anlaşmak, dediğini yaptırmaktan önemlidir — yine de herkes kendi tercihinde anlaşmayı yeğler, böylece asıl mücadele uyuşmanın kendisi olur.',
+      'Bir çift akşamı birlikte geçirmek ister ama farklı etkinlikleri tercih eder. Anlaşmak, dediğini yaptırmaktan önemlidir; yine de herkes kendi tercihinde anlaşmayı yeğler, böylece asıl mücadele uyuşmanın kendisi olur.',
     matchingPennies:
-      'Bir oyuncu kuruşlar eşleşince, diğeri farklı olunca kazanır. Öngörülebilir her alışkanlık anında cezalandırılır, bu yüzden hiçbir saf strateji tutunamaz — tek kararlı oyun rastgele oynamaktır.',
+      'Bir oyuncu kuruşlar eşleşince, diğeri farklı olunca kazanır. Öngörülebilir her alışkanlık anında cezalandırılır, bu yüzden hiçbir saf strateji tutunamaz. Tek kararlı oyun rastgele oynamaktır.',
   },
   moves: {
     cooperate: 'İşbirliği',
@@ -156,7 +156,7 @@ export const tr: Dictionary = {
     rowPlayer: 'Satır oyuncusu',
     colPlayer: 'Sütun oyuncusu',
     payoffOrder: 'Her hücrede önce satır oyuncusunun, sonra sütun oyuncusunun kazancı yazar.',
-    editHint: 'Herhangi bir sayıya ya da etikete tıklayıp değiştir — analiz anında güncellenir.',
+    editHint: 'Herhangi bir sayıya ya da etikete tıklayıp değiştir. Analiz anında güncellenir.',
     addRow: 'Satır ekle',
     removeRow: 'Satır sil',
     addCol: 'Sütun ekle',
@@ -172,14 +172,14 @@ export const tr: Dictionary = {
     analysis: {
       title: 'Analiz',
       pureNash: 'Saf Nash dengeleri',
-      noPureNash: 'Saf Nash dengesi yok — aşağıdaki karma stratejiye bak.',
+      noPureNash: 'Saf Nash dengesi yok. Aşağıdaki karma stratejiye bak.',
       mixedNash: 'Karma strateji dengesi',
       mixedPlays: '{player}, {move} hamlesini {probability} olasılıkla oynar',
       expectedPayoff: 'Beklenen kazanç',
       mixedNone: {
         notTwoByTwo: 'Karma denge şimdilik yalnızca 2×2 oyunlar için hesaplanıyor.',
         degenerate: 'Bu matriste kayıtsızlık denklemlerinin tek bir çözümü yok.',
-        outsideRange: 'Tam karma denge yok — bu oyunun dengesi saf stratejilerde.',
+        outsideRange: 'Tam karma denge yok. Bu oyunun dengesi saf stratejilerde.',
       },
       dominance: 'Baskınlık',
       strictlyDominant: '{move} kesin baskın',
@@ -188,20 +188,20 @@ export const tr: Dictionary = {
       noDominance: 'Baskın strateji yok',
       pareto: 'Pareto optimal sonuçlar',
       nashNotPareto:
-        'Dikkat: denge Pareto optimal değil — herkes daha iyi durumda olabilirdi, ama kimse tek başına geçerek kazanamaz.',
+        'Dikkat: denge Pareto optimal değil. Herkes daha iyi durumda olabilirdi, ama kimse tek başına geçerek kazanamaz.',
     },
   },
   strategies: {
     titForTat: { name: 'Kısasa Kısas', description: 'Önce işbirliği yapar, sonra rakibin son hamlesini taklit eder.' },
     alwaysCooperate: { name: 'Hep İşbirliği', description: 'Ne olursa olsun asla ihanet etmez.' },
     alwaysDefect: { name: 'Hep İhanet', description: 'Ne olursa olsun asla işbirliği yapmaz.' },
-    grudger: { name: 'Kindar', description: 'Bir kez ihanete uğrayana kadar işbirliği yapar — sonra sonsuza dek ihanet eder.' },
+    grudger: { name: 'Kindar', description: 'Bir kez ihanete uğrayana kadar işbirliği yapar, sonra sonsuza dek ihanet eder.' },
     pavlov: { name: 'Pavlov', description: 'Kazandıran hamlede kalır, kaybettirende değiştirir.' },
     titForTwoTats: { name: 'İki Kısasa Kısas', description: 'Yalnızca üst üste iki ihanetten sonra karşılık verir.' },
     generousTitForTat: { name: 'Cömert Kısasa Kısas', description: 'Kısasa Kısas gibi, ama on ihanetten birini affeder.' },
     suspiciousTitForTat: { name: 'Kuşkucu Kısasa Kısas', description: 'İhanetle başlayan Kısasa Kısas.' },
     alternator: { name: 'Dönüşümlü', description: 'Sırayla işbirliği ve ihanet oynar.' },
-    random: { name: 'Rastgele', description: 'Her tur yazı-tura — karşılaştırma için taban çizgisi.' },
+    random: { name: 'Rastgele', description: 'Her tur yazı-tura; karşılaştırma için taban çizgisi.' },
   },
   traits: {
     nice: 'Kibar',
@@ -209,7 +209,7 @@ export const tr: Dictionary = {
     forgiving: 'Affedici',
     aggressive: 'Saldırgan',
     random: 'Rastgele',
-    hint: 'Axelrod, kazanan stratejilerin neredeyse hepsinin kibar olduğunu buldu — ilk ihaneti asla yapmıyorlardı.',
+    hint: 'Axelrod, kazanan stratejilerin neredeyse hepsinin kibar olduğunu buldu. İlk ihaneti asla yapmıyorlardı.',
   },
   tournament: {
     setup: 'Kurulum',
@@ -246,7 +246,7 @@ export const tr: Dictionary = {
   },
   evolution: {
     intro:
-      'İki oyuncu değil, bütün bir popülasyon. Bir stratejinin payı, popülasyon ortalamasından fazla kazandığı ölçüde büyür — kazananlar çoğalır, kaybedenler erir.',
+      'İki oyuncu değil, bütün bir popülasyon. Bir stratejinin payı, popülasyon ortalamasından fazla kazandığı ölçüde büyür. Kazananlar çoğalır, kaybedenler erir.',
     source: 'Popülasyon',
     sources: { game: 'Klasik oyun', ecology: 'Turnuva stratejileri' },
     game: 'Oyun',
@@ -268,7 +268,7 @@ export const tr: Dictionary = {
       none: 'Hiçbir strateji tek başına evrimsel olarak kararlı değil.',
       mixedStable: 'Kararlı karışım: {strategy} payı {share} değerine oturur',
       mixedUnstable:
-        '{share} {strategy} bir eşik — popülasyon bir yana ya da öbür yana düşer.',
+        '{share} {strategy} bir eşik. Popülasyon bir yana ya da öbür yana düşer.',
       onlyPairs: 'Karma denge iki stratejili oyunlar için hesaplanır.',
     },
     phase: {
@@ -278,16 +278,16 @@ export const tr: Dictionary = {
       unsupported: 'Portre iki ve üç stratejili oyunlar için çiziliyor.',
     },
     games: {
-      hawkDoveName: 'Şahin–Güvercin',
+      hawkDoveName: 'Şahin-Güvercin',
       hawkDove:
-        'Şahinler kavgayı büyütür, güvercinler geri çekilir. Şahinler nadirken kazanır, çoğalınca birbirini yıpratır; bu yüzden hiçbiri tam üstün gelmez — popülasyon bir karışıma oturur.',
+        'Şahinler kavgayı büyütür, güvercinler geri çekilir. Şahinler nadirken kazanır, çoğalınca birbirini yıpratır; bu yüzden hiçbiri tam üstün gelmez. Popülasyon bir karışıma oturur.',
       prisonersDilemma:
         'İhanet her şeye karşı daha çok kazandırır, bu yüzden payı yalnızca büyür. İşbirliği, onu koruyan bir yapı olmadan hayatta kalamaz.',
       stagHunt:
         'İki saf popülasyon da kararlıdır. İçsel nokta bir durak değil, eşiktir: üstünde başlarsan güven, altında başlarsan ihtiyat kazanır.',
-      rockPaperScissorsName: 'Taş–Kağıt–Makas',
+      rockPaperScissorsName: 'Taş-Kağıt-Makas',
       rockPaperScissors:
-        'Her strateji birini yener, birine yenilir; bu yüzden hiçbiri kararlı değildir. Popülasyon asla durulmaz — sonsuza dek döner.',
+        'Her strateji birini yener, birine yenilir; bu yüzden hiçbiri kararlı değildir. Popülasyon asla durulmaz. Sonsuza dek döner.',
     },
     moves: {
       hawk: 'Şahin',
@@ -299,7 +299,7 @@ export const tr: Dictionary = {
   },
   spatial: {
     intro:
-      'Her hücre komşularıyla Mahkumun İkilemi oynar, sonra çevresinde en iyi puanı alanı taklit eder. İşbirliğini koruyan hiçbir merkezî kural yok — ancak kümeler kurarak hayatta kalabiliyor.',
+      'Her hücre komşularıyla Mahkumun İkilemi oynar, sonra çevresinde en iyi puanı alanı taklit eder. İşbirliğini koruyan hiçbir merkezî kural yok. Ancak kümeler kurarak hayatta kalabiliyor.',
     controls: 'Kontroller',
     play: 'Oynat',
     pause: 'Duraklat',
@@ -332,7 +332,7 @@ export const tr: Dictionary = {
   },
   rules: {
     title: 'Özel stratejiler',
-    intro: 'Sıralı kurallardan bir strateji kur — ilk eşleşen kural kazanır.',
+    intro: 'Sıralı kurallardan bir strateji kur. İlk eşleşen kural kazanır.',
     add: 'Yeni strateji',
     addRule: 'Kural ekle',
     removeRule: 'Kuralı sil',
@@ -396,7 +396,7 @@ export const tr: Dictionary = {
     action: 'Paylaş',
     hint: 'Bu deneyi birebir yeniden üreten bir bağlantı kopyalar.',
     copied: 'Bağlantı kopyalandı',
-    failed: 'Kopyalanamadı — bağlantı adres çubuğunda',
+    failed: 'Kopyalanamadı; bağlantı adres çubuğunda',
   },
   common: {
     theme: 'Tema',
