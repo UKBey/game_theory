@@ -50,7 +50,9 @@ describe('engine ↔ i18n bağlantısı', () => {
 
 describe('format', () => {
   it('yer tutucuları doldurur', () => {
-    expect(format(en.common.plannedFor, { phase: 3 })).toBe('Planned for phase 3')
+    expect(format(en.evolution.ess.pure, { strategy: 'Hawk' })).toBe(
+      'Hawk is evolutionarily stable',
+    )
   })
 
   it('karşılığı olmayan yer tutucuyu olduğu gibi bırakır', () => {

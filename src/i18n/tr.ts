@@ -162,6 +162,59 @@ export const tr: Dictionary = {
       matches: '{count} maç oynandı',
     },
   },
+  evolution: {
+    intro:
+      'İki oyuncu değil, bütün bir popülasyon. Bir stratejinin payı, popülasyon ortalamasından fazla kazandığı ölçüde büyür — kazananlar çoğalır, kaybedenler erir.',
+    source: 'Popülasyon',
+    sources: { game: 'Klasik oyun', ecology: 'Turnuva stratejileri' },
+    game: 'Oyun',
+    ecologyHint:
+      'Turnuva modülündeki stratejiler birbirine karşı oynar ve sonuçlar ödeme matrisi olur. Bu, Axelrod’un ekolojik simülasyonudur: popülasyon değiştikçe kimin kazandığı da değişir.',
+    initialShares: 'Başlangıç payları',
+    equalise: 'Eşitle',
+    duration: 'Zaman aralığı',
+    rounds: 'Maç başına tur',
+    noise: 'Gürültü',
+    chartTitle: 'Zamanla popülasyon payları',
+    finalShares: 'Son paylar',
+    extinct: 'Tükendi',
+    ess: {
+      title: 'Evrimsel kararlılık',
+      explanation:
+        'Bir strateji, onu oynayan popülasyona sızan küçük bir mutant grubu yayılamıyorsa evrimsel olarak kararlıdır.',
+      pure: '{strategy} evrimsel olarak kararlı',
+      none: 'Hiçbir strateji tek başına evrimsel olarak kararlı değil.',
+      mixedStable: 'Kararlı karışım: {strategy} payı {share} değerine oturur',
+      mixedUnstable:
+        '{share} {strategy} bir eşik — popülasyon bir yana ya da öbür yana düşer.',
+      onlyPairs: 'Karma denge iki stratejili oyunlar için hesaplanır.',
+    },
+    phase: {
+      title: 'Faz portresi',
+      lineHint: 'Oklar popülasyonun hangi yöne kaydığını gösterir. Dolu nokta çeker, boş nokta iter.',
+      simplexHint: 'Her köşe saf bir popülasyon; yol, karışımın zamanla nasıl gezindiğini gösterir.',
+      unsupported: 'Portre iki ve üç stratejili oyunlar için çiziliyor.',
+    },
+    games: {
+      hawkDoveName: 'Şahin–Güvercin',
+      hawkDove:
+        'Şahinler kavgayı büyütür, güvercinler geri çekilir. Şahinler nadirken kazanır, çoğalınca birbirini yıpratır; bu yüzden hiçbiri tam üstün gelmez — popülasyon bir karışıma oturur.',
+      prisonersDilemma:
+        'İhanet her şeye karşı daha çok kazandırır, bu yüzden payı yalnızca büyür. İşbirliği, onu koruyan bir yapı olmadan hayatta kalamaz.',
+      stagHunt:
+        'İki saf popülasyon da kararlıdır. İçsel nokta bir durak değil, eşiktir: üstünde başlarsan güven, altında başlarsan ihtiyat kazanır.',
+      rockPaperScissorsName: 'Taş–Kağıt–Makas',
+      rockPaperScissors:
+        'Her strateji birini yener, birine yenilir; bu yüzden hiçbiri kararlı değildir. Popülasyon asla durulmaz — sonsuza dek döner.',
+    },
+    moves: {
+      hawk: 'Şahin',
+      dove: 'Güvercin',
+      rock: 'Taş',
+      paper: 'Kağıt',
+      scissors: 'Makas',
+    },
+  },
   spatial: {
     intro:
       'Her hücre komşularıyla Mahkumun İkilemi oynar, sonra çevresinde en iyi puanı alanı taklit eder. İşbirliğini koruyan hiçbir merkezî kural yok — ancak kümeler kurarak hayatta kalabiliyor.',
@@ -257,8 +310,6 @@ export const tr: Dictionary = {
     },
   },
   common: {
-    comingSoon: 'Yakında',
-    plannedFor: 'Faz {phase} için planlandı',
     theme: 'Tema',
     language: 'Dil',
     lightMode: 'Açık temaya geç',

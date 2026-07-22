@@ -24,7 +24,7 @@ export function HomePage() {
         </h2>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          {MODULES.map(({ key, path, Icon, accent, phase }) => (
+          {MODULES.map(({ key, path, Icon, accent }) => (
             <Link
               key={path}
               to={path}
@@ -44,13 +44,6 @@ export function HomePage() {
                 <p className="text-sm text-pretty text-slate-600 dark:text-slate-300">
                   {t.modules[key].summary}
                 </p>
-                {/* Henüz yazılmamış modüller net biçimde işaretlensin ki
-                    kullanıcı tıklayıp boş bir sayfayla karşılaşmasın. */}
-                {phase > 2 && (
-                  <span className="inline-block rounded-md bg-white/70 px-1.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-950/40 dark:text-slate-400">
-                    {t.common.comingSoon}
-                  </span>
-                )}
               </div>
             </Link>
           ))}

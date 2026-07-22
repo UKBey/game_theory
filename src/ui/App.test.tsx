@@ -32,14 +32,13 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    // Henüz yazılmamış bir modüle gidiyoruz: hayata geçmiş modüller Worker
-    // kurduğu için jsdom'da ayrı ayrı mock'lanarak test ediliyorlar.
-    await user.click(cards().getByRole('link', { name: /Evrimsel Dinamik/ }))
+    // Matris modülü seçildi çünkü Worker kurmuyor; Worker kullanan modüller
+    // kendi test dosyalarında mock'lanarak ayrıca test ediliyor.
+    await user.click(cards().getByRole('link', { name: /Matris Oyunları/ }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Evrimsel Dinamik' })).toBeInTheDocument()
-    // "Yakında · Faz 4 için planlandı" tek paragrafta iki metin düğümü olarak
-    // duruyor; tam eşleşme yerine kapsayan öğeyi arıyoruz.
-    expect(screen.getByText(/Faz 4 için planlandı/)).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Matris Oyunları/ }),
+    ).toBeInTheDocument()
   })
 
   it('dil değiştirince metinler İngilizceye döner ve <html lang> güncellenir', async () => {
@@ -66,7 +65,7 @@ describe('App', () => {
     expect(navs).toHaveLength(2)
 
     // Menüden bir modüle gidince menü kendiliğinden kapanmalı.
-    await user.click(within(navs[1]!).getByRole('link', { name: /Evrim/ }))
+    await user.click(within(navs[1]!).getByRole('link', { name: /Matris/ }))
     expect(screen.getAllByRole('navigation')).toHaveLength(1)
   })
 

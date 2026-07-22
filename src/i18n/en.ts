@@ -167,6 +167,60 @@ export const en = {
       matches: '{count} matches played',
     },
   },
+  evolution: {
+    intro:
+      'A whole population, not two players. Each strategy’s share grows when it earns more than the population average — winners reproduce, losers fade.',
+    source: 'Population of',
+    sources: { game: 'Classic game', ecology: 'Tournament strategies' },
+    game: 'Game',
+    ecologyHint:
+      'Strategies from the tournament module play each other, and the results become the payoff matrix. This is Axelrod’s ecological simulation: who wins keeps changing as the population changes.',
+    initialShares: 'Starting shares',
+    equalise: 'Make equal',
+    duration: 'Time span',
+    rounds: 'Rounds per match',
+    noise: 'Noise',
+    chartTitle: 'Population shares over time',
+    finalShares: 'Final shares',
+    extinct: 'Extinct',
+    ess: {
+      title: 'Evolutionary stability',
+      explanation:
+        'A strategy is evolutionarily stable if a small group of mutants playing anything else cannot spread in a population using it.',
+      pure: '{strategy} is evolutionarily stable',
+      none: 'No strategy is evolutionarily stable on its own.',
+      mixedStable: 'Stable mix: {strategy} settles at {share}',
+      mixedUnstable:
+        'Tipping point at {share} {strategy} — the population falls to one side or the other.',
+      onlyPairs: 'Mixed equilibria are computed for two-strategy games.',
+    },
+    phase: {
+      title: 'Phase portrait',
+      lineHint:
+        'Arrows show which way the population drifts. Filled dots attract, hollow dots repel.',
+      simplexHint: 'Each corner is a pure population; the path shows how the mix travels over time.',
+      unsupported: 'The portrait is drawn for two- and three-strategy games.',
+    },
+    games: {
+      hawkDoveName: 'Hawk–Dove',
+      hawkDove:
+        'Hawks escalate, doves back down. Hawks thrive while rare and destroy each other when common, so neither type wins outright — the population settles at a mix.',
+      prisonersDilemma:
+        'Defection earns more against anything, so its share only grows. Cooperation cannot survive without some structure protecting it.',
+      stagHunt:
+        'Both pure populations are stable. The interior point is not a resting place but a threshold: start above it and trust wins, below it and caution does.',
+      rockPaperScissorsName: 'Rock–Paper–Scissors',
+      rockPaperScissors:
+        'Every strategy beats one and loses to another, so nothing is stable. The population never settles — it circles forever.',
+    },
+    moves: {
+      hawk: 'Hawk',
+      dove: 'Dove',
+      rock: 'Rock',
+      paper: 'Paper',
+      scissors: 'Scissors',
+    },
+  },
   spatial: {
     intro:
       'Every cell plays the Prisoner’s Dilemma with its neighbours, then copies whoever scored best nearby. Cooperation has no global protection here — it survives only by forming clusters.',
@@ -262,8 +316,6 @@ export const en = {
     },
   },
   common: {
-    comingSoon: 'Coming soon',
-    plannedFor: 'Planned for phase {phase}',
     theme: 'Theme',
     language: 'Language',
     lightMode: 'Switch to light mode',

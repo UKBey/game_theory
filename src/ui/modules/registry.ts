@@ -19,8 +19,6 @@ export interface ModuleMeta {
     /** Dolu düğme/rozet. */
     solid: string
   }
-  /** Hangi fazda hayata geçeceği (placeholder ekranında gösterilir). */
-  phase: number
 }
 
 export const MODULES: readonly ModuleMeta[] = [
@@ -33,7 +31,6 @@ export const MODULES: readonly ModuleMeta[] = [
       surface: 'bg-violet-50 ring-violet-200 dark:bg-violet-500/10 dark:ring-violet-500/25',
       solid: 'bg-violet-600 text-white hover:bg-violet-700',
     },
-    phase: 1,
   },
   {
     key: 'ipd',
@@ -44,7 +41,6 @@ export const MODULES: readonly ModuleMeta[] = [
       surface: 'bg-emerald-50 ring-emerald-200 dark:bg-emerald-500/10 dark:ring-emerald-500/25',
       solid: 'bg-emerald-600 text-white hover:bg-emerald-700',
     },
-    phase: 2,
   },
   {
     key: 'spatial',
@@ -55,7 +51,6 @@ export const MODULES: readonly ModuleMeta[] = [
       surface: 'bg-sky-50 ring-sky-200 dark:bg-sky-500/10 dark:ring-sky-500/25',
       solid: 'bg-sky-600 text-white hover:bg-sky-700',
     },
-    phase: 3,
   },
   {
     key: 'evolution',
@@ -66,6 +61,5 @@ export const MODULES: readonly ModuleMeta[] = [
       surface: 'bg-amber-50 ring-amber-200 dark:bg-amber-500/10 dark:ring-amber-500/25',
       solid: 'bg-amber-600 text-white hover:bg-amber-700',
     },
-    phase: 4,
   },
 ]

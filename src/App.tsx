@@ -3,7 +3,6 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { I18nProvider } from '@/i18n'
 import { Layout } from '@/ui/shared/Layout'
 import { HomePage } from '@/ui/modules/HomePage'
-import { ModulePlaceholder } from '@/ui/modules/ModulePlaceholder'
 import { NotFoundPage } from '@/ui/modules/NotFoundPage'
 import { MODULES } from '@/ui/modules/registry'
 
@@ -23,12 +22,15 @@ const TournamentModule = lazy(() =>
 const SpatialModule = lazy(() =>
   import('@/ui/modules/spatial/SpatialModule').then((m) => ({ default: m.SpatialModule })),
 )
+const EvolutionModule = lazy(() =>
+  import('@/ui/modules/evolution/EvolutionModule').then((m) => ({ default: m.EvolutionModule })),
+)
 
-/** Hayata geçmiş modüller; kalanlar placeholder gösterir. */
-const IMPLEMENTED: Partial<Record<(typeof MODULES)[number]['key'], ReactNode>> = {
+const MODULE_PAGES: Record<(typeof MODULES)[number]['key'], ReactNode> = {
   matrix: <MatrixModule />,
   ipd: <TournamentModule />,
   spatial: <SpatialModule />,
+  evolution: <EvolutionModule />,
 }
 
 /** Modül kodu inerken görünen ara durum — boş ekran yerine iskelet. */
@@ -52,11 +54,7 @@ export default function App() {
               <Route
                 key={module.path}
                 path={module.path}
-                element={
-                  <Suspense fallback={<ModuleFallback />}>
-                    {IMPLEMENTED[module.key] ?? <ModulePlaceholder module={module} />}
-                  </Suspense>
-                }
+                element={<Suspense fallback={<ModuleFallback />}>{MODULE_PAGES[module.key]}</Suspense>}
               />
             ))}
             <Route path="*" element={<NotFoundPage />} />
