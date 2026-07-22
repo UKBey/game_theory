@@ -11,6 +11,9 @@ import { InfoTooltip } from '@/ui/components/InfoTooltip'
 import { EvolutionIcon, InfoIcon, SetupIcon, StrategiesIcon } from '@/ui/components/icons'
 import { Button, Card, Field, SectionTitle } from '@/ui/components/primitives'
 import { cx, selectClass } from '@/ui/components/styles'
+import { ShareButton } from '@/ui/components/ShareButton'
+import { useUrlStateOnMount } from '@/lib/useShare'
+import { parseEvolutionShare } from '@/state/shareState'
 import { PhasePortrait } from './PhasePortrait'
 import { seriesColor } from './series'
 
@@ -55,6 +58,12 @@ function SourcePicker() {
 export function EvolutionModule() {
   const { t, resolve } = useI18n()
   const store = useEvolutionStore()
+
+  useUrlStateOnMount((state) => {
+    const current = useEvolutionStore.getState()
+    const shared = parseEvolutionShare(state, current)
+    if (shared) useEvolutionStore.setState(shared)
+  })
 
   const game = findEvolutionaryGame(store.gameId) ?? evolutionaryGames[0]!
   const ecologyStrategies = store.strategyIds
@@ -242,9 +251,25 @@ export function EvolutionModule() {
           </Card>
 
           <Card className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold">{t.evolution.initialShares}</h3>
-              <Button onClick={() => store.equalise(labels.length)}>{t.evolution.equalise}</Button>
+              <span className="flex items-center gap-2">
+                <Button onClick={() => store.equalise(labels.length)}>{t.evolution.equalise}</Button>
+                <ShareButton
+                  buildState={() => {
+                    const s = useEvolutionStore.getState()
+                    return {
+                      source: s.source,
+                      gameId: s.gameId,
+                      strategyIds: s.strategyIds,
+                      shares: s.shares,
+                      duration: s.duration,
+                      rounds: s.rounds,
+                      noise: s.noise,
+                    }
+                  }}
+                />
+              </span>
             </div>
 
             {labels.map((label, index) => (

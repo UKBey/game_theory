@@ -245,6 +245,7 @@ export const tr: Dictionary = {
       turnedDefect: 'İhanete döndü',
       turnedCooperate: 'İşbirliğine döndü',
     },
+    canvasLabel: '{generation}. nesildeki ızgara; %{cooperation} işbirliği',
     chartTitle: 'Zamanla işbirliği',
   },
   rules: {
@@ -309,11 +310,18 @@ export const tr: Dictionary = {
         'Başka bir oyuncuyu kötüleştirmeden hiçbir oyuncunun durumunun iyileştirilemediği sonuç.',
     },
   },
+  share: {
+    action: 'Paylaş',
+    hint: 'Bu deneyi birebir yeniden üreten bir bağlantı kopyalar.',
+    copied: 'Bağlantı kopyalandı',
+    failed: 'Kopyalanamadı — bağlantı adres çubuğunda',
+  },
   common: {
     theme: 'Tema',
     language: 'Dil',
     lightMode: 'Açık temaya geç',
     darkMode: 'Koyu temaya geç',
+    skipToContent: 'İçeriğe geç',
     openMenu: 'Menüyü aç',
     closeMenu: 'Menüyü kapat',
     notFound: 'Sayfa bulunamadı',

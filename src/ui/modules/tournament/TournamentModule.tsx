@@ -5,6 +5,9 @@ import { startTournament, TournamentCancelled, type TournamentRun } from '@/work
 import { RunIcon, SetupIcon, StopIcon, TournamentIcon, WarningIcon } from '@/ui/components/icons'
 import { Button, Card, Field, SectionTitle } from '@/ui/components/primitives'
 import { cx, inputClass } from '@/ui/components/styles'
+import { ShareButton } from '@/ui/components/ShareButton'
+import { useUrlStateOnMount } from '@/lib/useShare'
+import { parseTournamentShare } from '@/state/shareState'
 import { RuleEditor } from './RuleEditor'
 import { StrategyPicker } from './StrategyPicker'
 import { TournamentResults } from './TournamentResults'
@@ -123,6 +126,12 @@ export function TournamentModule() {
   }, [runner])
   useEffect(() => () => runnerRef.current?.cancel(), [])
 
+  useUrlStateOnMount((state) => {
+    const current = useTournamentStore.getState()
+    const shared = parseTournamentShare(state, current)
+    if (shared) useTournamentStore.setState(shared)
+  })
+
   const totalStrategies = store.selectedIds.length + store.customStrategies.length
   const canRun = totalStrategies >= 2 && status.kind !== 'running'
   const isRunning = status.kind === 'running'
@@ -192,7 +201,7 @@ export function TournamentModule() {
 
       {/* Çalıştır çubuğu: mobilde alta yapışır ki uzun listeyi kaydırırken kaybolmasın. */}
       <div className="sticky bottom-0 z-10 -mx-4 space-y-2 border-t border-slate-200 bg-white/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-4 dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3" role="status" aria-live="polite">
           <Button
             size="md"
             onClick={run}
@@ -226,6 +235,23 @@ export function TournamentModule() {
               {format(t.tournament.error, { message: status.message })}
             </span>
           )}
+
+          <span className="ms-auto">
+            <ShareButton
+              buildState={() => {
+                const s = useTournamentStore.getState()
+                return {
+                  selectedIds: s.selectedIds,
+                  customStrategies: s.customStrategies,
+                  rounds: s.rounds,
+                  repetitions: s.repetitions,
+                  noise: s.noise,
+                  seed: s.seed,
+                  includeSelfPlay: s.includeSelfPlay,
+                }
+              }}
+            />
+          </span>
         </div>
 
         {isRunning && (

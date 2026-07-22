@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import type { Frame, InitialPattern, Neighborhood, UpdateRule } from '@/engine/spatial/types'
-import { useI18n } from '@/i18n'
+import { format, useI18n } from '@/i18n'
 import { selectConfig, useSpatialStore } from '@/state/spatialStore'
 import { SpatialController } from '@/workers/spatialClient'
 import { NewIcon, ResetIcon, RunIcon, SetupIcon, SpatialIcon, StopIcon } from '@/ui/components/icons'
 import { Button, Card, Field, SectionTitle } from '@/ui/components/primitives'
 import { cx, inputClass, selectClass } from '@/ui/components/styles'
+import { ShareButton } from '@/ui/components/ShareButton'
+import { useUrlStateOnMount } from '@/lib/useShare'
+import { parseSpatialShare } from '@/state/shareState'
 import { GridCanvas } from './GridCanvas'
 import { CELL_COLORS, rgb } from './painting'
 
@@ -86,6 +89,12 @@ export function SpatialModule() {
   const [frame, setFrame] = useState<Frame | null>(null)
   const controllerRef = useRef<SpatialController | null>(null)
 
+  // Paylaşılan bağlantı, simülasyon kurulmadan önce uygulanmalı.
+  useUrlStateOnMount((state) => {
+    const shared = parseSpatialShare(state, selectConfig(useSpatialStore.getState()))
+    if (shared) useSpatialStore.setState(shared)
+  })
+
   const config = selectConfig(store)
   // Yapılandırma alanlarından herhangi biri değişince simülasyon baştan kurulur.
   const configKey = JSON.stringify(config)
@@ -137,7 +146,13 @@ export function SpatialModule() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-4">
           <Card className="space-y-3">
-            <GridCanvas frame={frame} />
+            <GridCanvas
+              frame={frame}
+              label={format(t.spatial.canvasLabel, {
+                generation: store.generation,
+                cooperation: Math.round(store.cooperation * 100),
+              })}
+            />
             <Legend />
           </Card>
           <CooperationChart />
@@ -149,7 +164,9 @@ export function SpatialModule() {
               {t.spatial.controls}
             </SectionTitle>
 
-            <div className="flex gap-4">
+            {/* Sayılar canlı bölgede: simülasyon ilerlerken ekran okuyucu
+                kullanan biri de nerede olduğunu takip edebilsin. */}
+            <div className="flex gap-4" role="status" aria-live="polite" aria-atomic="true">
               <Readout label={t.spatial.generation} value={String(store.generation)} />
               <Readout
                 label={t.spatial.cooperation}
@@ -189,6 +206,8 @@ export function SpatialModule() {
                 {t.spatial.randomize}
               </Button>
             </div>
+
+            <ShareButton buildState={() => selectConfig(useSpatialStore.getState())} />
 
             <Field label={`${t.spatial.speed}: ${store.fps}/s`}>
               <input

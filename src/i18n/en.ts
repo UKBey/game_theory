@@ -251,6 +251,7 @@ export const en = {
       turnedDefect: 'Turned to defection',
       turnedCooperate: 'Turned to cooperation',
     },
+    canvasLabel: 'Grid at generation {generation}; {cooperation}% cooperating',
     chartTitle: 'Cooperation over time',
   },
   rules: {
@@ -315,11 +316,18 @@ export const en = {
         'An outcome where no player can be made better off without making another player worse off.',
     },
   },
+  share: {
+    action: 'Share',
+    hint: 'Copies a link that reproduces this exact experiment.',
+    copied: 'Link copied',
+    failed: 'Copy failed — the link is in the address bar',
+  },
   common: {
     theme: 'Theme',
     language: 'Language',
     lightMode: 'Switch to light mode',
     darkMode: 'Switch to dark mode',
+    skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     notFound: 'Page not found',

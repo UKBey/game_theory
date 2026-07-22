@@ -9,7 +9,7 @@ import { paintFrame } from './painting'
  * büyütülür. Hücre başına dikdörtgen çizmek yerine tek `putImageData` çağrısı
  * yapmak, 40.000 hücrede bile kare başına tek işlem demektir.
  */
-export function GridCanvas({ frame }: { frame: Frame | null }) {
+export function GridCanvas({ frame, label }: { frame: Frame | null; label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -33,6 +33,9 @@ export function GridCanvas({ frame }: { frame: Frame | null }) {
   return (
     <canvas
       ref={canvasRef}
+      // Canvas içeriği ekran okuyucuya görünmez; durumu metinle bildiriyoruz.
+      role="img"
+      aria-label={label}
       // `pixelated`: hücreler keskin kareler olarak büyüsün, bulanıklaşmasın.
       className="aspect-square w-full rounded-xl bg-slate-200 [image-rendering:pixelated] dark:bg-slate-800"
     />

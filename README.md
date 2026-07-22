@@ -1,0 +1,74 @@
+# Game Theory Lab
+
+Interactive game theory: build payoff matrices, run strategy tournaments, and
+watch cooperation evolve — all in the browser, no backend.
+
+Available in English and Turkish.
+
+## Modules
+
+| Module | What it does |
+| --- | --- |
+| **Matrix Games** | Edit a payoff matrix and see Nash equilibria, dominant strategies, Pareto optimality and mixed equilibria update live. |
+| **Iterated Tournament** | Axelrod-style round-robin between strategies, with noise and reproducible seeds. Build your own strategies from ordered rules — no coding. |
+| **Spatial Games** | Nowak & May's grid model: cells play their neighbours and copy whoever scores best. Cooperation survives only by forming clusters. |
+| **Evolutionary Dynamics** | Replicator dynamics, ESS analysis and phase portraits. Can run on the tournament strategies, reproducing Axelrod's ecological simulation. |
+
+Every experiment is shareable: the **Share** button encodes the full setup into
+the URL, so a link reproduces the exact same run.
+
+## Getting started
+
+```bash
+npm ci        # or: make install
+npm run dev   # or: make dev
+```
+
+Then open the printed local address.
+
+## Commands
+
+Run `make` for the full list. The most used:
+
+| Command | Purpose |
+| --- | --- |
+| `make dev` | Development server |
+| `make test` | Run the test suite once |
+| `make watch` | Tests in watch mode |
+| `make check` | Type-check, lint and test — run before committing |
+| `make build` | Production build into `dist/` |
+
+## Architecture
+
+Everything runs client-side. The core idea is that **simulation logic is pure
+TypeScript with no React or DOM imports**:
+
+```
+src/
+├── engine/        # Pure TS: games, solver, strategies, tournament, spatial, evolution
+├── workers/       # Web Worker wrappers for the long-running simulations
+├── ui/            # React components, one folder per module
+├── state/         # Zustand stores
+├── i18n/          # English and Turkish dictionaries (type-checked against each other)
+└── lib/           # URL state encoding and sharing
+```
+
+That separation buys two things: the engine is directly unit-testable, and it
+can be moved into a Web Worker unchanged. The tournament and spatial modules do
+exactly that, so a long simulation never freezes the interface.
+
+Reproducibility comes from a seeded RNG (`engine/core/rng.ts`) rather than
+`Math.random`, which is what makes shared links show identical results.
+
+Stack: React 19, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, Vitest.
+
+## Deploying
+
+The build output is a static site, so any static host works.
+
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) publishes to GitHub
+Pages on every push to `main`. To enable it once: **Settings → Pages → Build and
+deployment → Source: GitHub Actions**.
+
+For a different host, `make build` and serve `dist/`. Because the app uses
+client-side routing, the host must fall back to `index.html` for unknown paths.

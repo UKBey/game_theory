@@ -45,4 +45,5 @@ export {
   ListOrdered as RulesIcon,
   Sparkles as NewIcon,
   Info as InfoIcon,
+  Link2 as ShareIcon,
 } from 'lucide-react'

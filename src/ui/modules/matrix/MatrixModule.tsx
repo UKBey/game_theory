@@ -13,6 +13,9 @@ import {
 } from '@/ui/components/icons'
 import { Button, Card, Field } from '@/ui/components/primitives'
 import { cx, selectClass } from '@/ui/components/styles'
+import { ShareButton } from '@/ui/components/ShareButton'
+import { useUrlStateOnMount } from '@/lib/useShare'
+import { parseMatrixShare } from '@/state/shareState'
 import { AnalysisPanel } from './AnalysisPanel'
 import { PayoffMatrix } from './PayoffMatrix'
 
@@ -85,6 +88,10 @@ function Toolbar() {
         <ResetIcon className="size-4" />
         {t.matrix.reset}
       </Button>
+
+      <span className="self-end">
+        <ShareButton buildState={() => useMatrixStore.getState().game} />
+      </span>
     </div>
   )
 }
@@ -139,6 +146,12 @@ function Legend() {
 export function MatrixModule() {
   const { t } = useI18n()
   const game = useMatrixStore((s) => s.game)
+
+  // Paylaşılan bağlantıyla açıldıysa matrisi oradan kur.
+  useUrlStateOnMount((state) => {
+    const shared = parseMatrixShare(state)
+    if (shared) useMatrixStore.setState({ game: shared })
+  })
 
   // Analiz saf ve ucuz; yalnızca matris değiştiğinde yeniden hesaplanır.
   const analysis = useMemo(() => analyzeGame(game), [game])

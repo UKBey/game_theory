@@ -46,7 +46,8 @@ function ModuleFallback() {
 export default function App() {
   return (
     <I18nProvider>
-      <BrowserRouter>
+      {/* Alt yolda yayınlandığında rotalar da o önekten başlamalı. */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
