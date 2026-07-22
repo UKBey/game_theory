@@ -2,7 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { I18nProvider } from '@/i18n'
 import { Layout } from '@/ui/shared/Layout'
-import { HomePage } from '@/ui/modules/HomePage'
+import { HomePage } from '@/ui/modules/home/HomePage'
 import { NotFoundPage } from '@/ui/modules/NotFoundPage'
 import { MODULES } from '@/ui/modules/registry'
 
