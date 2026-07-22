@@ -4,10 +4,12 @@ import { buildEcologyMatrix } from '@/engine/evolution/ecology'
 import { analyzeEss } from '@/engine/evolution/ess'
 import { evolutionaryGames, findEvolutionaryGame } from '@/engine/evolution/games'
 import { runReplicator } from '@/engine/evolution/replicator'
+import type { Strategy } from '@/engine/core/types'
 import { findStrategy, strategyLibrary } from '@/engine/strategies/library'
 import { format, useI18n } from '@/i18n'
 import { useEvolutionStore, type PopulationSource } from '@/state/evolutionStore'
 import { InfoTooltip } from '@/ui/components/InfoTooltip'
+import { TraitBadge } from '@/ui/components/TraitBadge'
 import { EvolutionIcon, InfoIcon, SetupIcon, StrategiesIcon } from '@/ui/components/icons'
 import { Button, Card, Field, SectionTitle } from '@/ui/components/primitives'
 import { cx, selectClass } from '@/ui/components/styles'
@@ -52,6 +54,38 @@ function SourcePicker() {
         ))}
       </div>
     </Field>
+  )
+}
+
+/**
+ * Strateji adının yanındaki bilgi baloncuğu.
+ *
+ * Turnuva modülünde açıklama ve karakter rozetleri kartın içinde sığıyor; burada
+ * liste dar bir sütunda olduğu için aynı bilgi baloncuğa taşındı. Tetikleyici
+ * sağ kenarda durduğundan balon sona hizalanıyor, yoksa ekran dışına taşardı.
+ */
+function StrategyInfo({ strategy }: { strategy: Strategy }) {
+  const { resolve } = useI18n()
+  const name = resolve(strategy.nameKey)
+
+  return (
+    <InfoTooltip
+      align="end"
+      // Görsel olarak yalnızca ikon görünür; ad ekran okuyucu için burada.
+      term={<span className="sr-only">{name}</span>}
+      explanation={
+        <span className="flex flex-col gap-1.5">
+          <span>{resolve(`strategies.${strategy.id}.description`)}</span>
+          {strategy.traits && strategy.traits.length > 0 && (
+            <span className="flex flex-wrap gap-1">
+              {strategy.traits.map((trait) => (
+                <TraitBadge key={trait} trait={trait} />
+              ))}
+            </span>
+          )}
+        </span>
+      }
+    />
   )
 }
 
@@ -234,17 +268,24 @@ export function EvolutionModule() {
                     <StrategiesIcon className="size-3.5" />
                     {t.tournament.strategies}
                   </legend>
-                  {strategyLibrary.map((strategy) => (
-                    <label key={strategy.id} className="flex items-center gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        checked={store.strategyIds.includes(strategy.id)}
-                        onChange={() => store.toggleStrategy(strategy.id)}
-                        className="size-4 accent-amber-600"
-                      />
-                      {resolve(strategy.nameKey)}
-                    </label>
-                  ))}
+                  <ul className="space-y-1">
+                    {strategyLibrary.map((strategy) => (
+                      <li key={strategy.id} className="flex items-center gap-1.5">
+                        {/* Balon düğmesi etiketin dışında: içinde olsaydı ona
+                            tıklamak seçim kutusunu da değiştirirdi. */}
+                        <label className="flex min-w-0 flex-1 items-center gap-2 text-sm">
+                          <input
+                            type="checkbox"
+                            checked={store.strategyIds.includes(strategy.id)}
+                            onChange={() => store.toggleStrategy(strategy.id)}
+                            className="size-4 shrink-0 accent-amber-600"
+                          />
+                          <span className="truncate">{resolve(strategy.nameKey)}</span>
+                        </label>
+                        <StrategyInfo strategy={strategy} />
+                      </li>
+                    ))}
+                  </ul>
                 </fieldset>
               </>
             )}

@@ -93,6 +93,34 @@ describe('EvolutionModule', () => {
     expect(within(tftLegend).queryByText('Tükendi')).not.toBeInTheDocument()
   })
 
+  it('strateji listesinde bilgi baloncuğu açıklamayı ve rozetleri gösterir', async () => {
+    const user = userEvent.setup()
+    renderModule()
+    await user.click(screen.getByRole('button', { name: 'Turnuva stratejileri' }))
+
+    // Balon kapalıyken açıklama görünmez.
+    expect(screen.queryByText(/rakibin son hamlesini taklit eder/)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Kısasa Kısas' }))
+
+    const tooltip = screen.getByRole('tooltip')
+    expect(within(tooltip).getByText(/rakibin son hamlesini taklit eder/)).toBeInTheDocument()
+    expect(within(tooltip).getByText('Kibar')).toBeInTheDocument()
+    expect(within(tooltip).getByText('Affedici')).toBeInTheDocument()
+  })
+
+  it('baloncuğa tıklamak stratejiyi seçmez', async () => {
+    const user = userEvent.setup()
+    renderModule()
+    await user.click(screen.getByRole('button', { name: 'Turnuva stratejileri' }))
+
+    const before = useEvolutionStore.getState().strategyIds
+    // Düğme etiketin dışında olmalı; içinde olsaydı bu tıklama kutuyu da değiştirirdi.
+    await user.click(screen.getByRole('button', { name: 'Kindar' }))
+
+    expect(useEvolutionStore.getState().strategyIds).toEqual(before)
+  })
+
   it('strateji eklenince paylar yeniden dağıtılır', async () => {
     const user = userEvent.setup()
     renderModule()
