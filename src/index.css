@@ -31,6 +31,27 @@
   }
 
   /*
+   * Tema geçişi (bkz. lib/themeTransition.ts).
+   *
+   * Varsayılan çapraz geçiş kapatılıyor: iki katman da tam opak dururken yeni
+   * hâl bir daireyle açılıyor. `mix-blend-mode` sıfırlanmazsa üst üste binen
+   * katmanlar geçiş boyunca soluk görünür.
+   */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 0;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
+  }
+
+  /*
    * Hareket duyarlılığı olan kullanıcılar için animasyonları kapat.
    * Simülasyonun kendisi (ızgara, grafik) içerik olduğu için durmaz; kapanan
    * yalnızca süslemeler: geçişler, hover kaymaları, iskelet nabzı.

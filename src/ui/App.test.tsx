@@ -47,10 +47,26 @@ describe('App', () => {
 
     expect(document.documentElement.lang).toBe('tr')
 
-    await user.selectOptions(screen.getByRole('combobox'), 'en')
+    await user.click(screen.getByRole('button', { name: 'English' }))
 
     expect(cards().getByRole('link', { name: /Spatial Games/ })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('dil anahtarı aktif dili işaretler ve tek tıkla geçiş yapar', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const turkish = screen.getByRole('button', { name: 'Türkçe' })
+    const english = screen.getByRole('button', { name: 'English' })
+
+    expect(turkish).toHaveAttribute('aria-pressed', 'true')
+    expect(english).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(english)
+
+    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
+    expect(useSettingsStore.getState().language).toBe('en')
   })
 
   it('mobil menü açılır ve sayfa değişince kapanır', async () => {
