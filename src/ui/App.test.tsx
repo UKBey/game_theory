@@ -32,12 +32,14 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    await user.click(cards().getByRole('link', { name: /Uzamsal Oyunlar/ }))
+    // Henüz yazılmamış bir modüle gidiyoruz: hayata geçmiş modüller Worker
+    // kurduğu için jsdom'da ayrı ayrı mock'lanarak test ediliyorlar.
+    await user.click(cards().getByRole('link', { name: /Evrimsel Dinamik/ }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Uzamsal Oyunlar' })).toBeInTheDocument()
-    // "Yakında · Faz 3 için planlandı" tek paragrafta iki metin düğümü olarak
+    expect(screen.getByRole('heading', { level: 1, name: 'Evrimsel Dinamik' })).toBeInTheDocument()
+    // "Yakında · Faz 4 için planlandı" tek paragrafta iki metin düğümü olarak
     // duruyor; tam eşleşme yerine kapsayan öğeyi arıyoruz.
-    expect(screen.getByText(/Faz 3 için planlandı/)).toBeInTheDocument()
+    expect(screen.getByText(/Faz 4 için planlandı/)).toBeInTheDocument()
   })
 
   it('dil değiştirince metinler İngilizceye döner ve <html lang> güncellenir', async () => {
@@ -64,7 +66,7 @@ describe('App', () => {
     expect(navs).toHaveLength(2)
 
     // Menüden bir modüle gidince menü kendiliğinden kapanmalı.
-    await user.click(within(navs[1]!).getByRole('link', { name: /Uzamsal/ }))
+    await user.click(within(navs[1]!).getByRole('link', { name: /Evrim/ }))
     expect(screen.getAllByRole('navigation')).toHaveLength(1)
   })
 

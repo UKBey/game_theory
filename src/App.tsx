@@ -20,11 +20,15 @@ const MatrixModule = lazy(() =>
 const TournamentModule = lazy(() =>
   import('@/ui/modules/tournament/TournamentModule').then((m) => ({ default: m.TournamentModule })),
 )
+const SpatialModule = lazy(() =>
+  import('@/ui/modules/spatial/SpatialModule').then((m) => ({ default: m.SpatialModule })),
+)
 
 /** Hayata geçmiş modüller; kalanlar placeholder gösterir. */
 const IMPLEMENTED: Partial<Record<(typeof MODULES)[number]['key'], ReactNode>> = {
   matrix: <MatrixModule />,
   ipd: <TournamentModule />,
+  spatial: <SpatialModule />,
 }
 
 /** Modül kodu inerken görünen ara durum — boş ekran yerine iskelet. */
