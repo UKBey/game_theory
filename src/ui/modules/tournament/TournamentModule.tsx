@@ -1,78 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { strategyLibrary } from '@/engine/strategies/library'
 import { format, useI18n } from '@/i18n'
 import { useTournamentStore } from '@/state/tournamentStore'
 import { startTournament, TournamentCancelled, type TournamentRun } from '@/workers/tournamentClient'
-import {
-  RunIcon,
-  SetupIcon,
-  StopIcon,
-  StrategiesIcon,
-  TournamentIcon,
-  WarningIcon,
-} from '@/ui/components/icons'
+import { RunIcon, SetupIcon, StopIcon, TournamentIcon, WarningIcon } from '@/ui/components/icons'
 import { Button, Card, Field, SectionTitle } from '@/ui/components/primitives'
 import { cx, inputClass } from '@/ui/components/styles'
 import { RuleEditor } from './RuleEditor'
+import { StrategyPicker } from './StrategyPicker'
 import { TournamentResults } from './TournamentResults'
-
-function StrategyPicker() {
-  const { t, resolve } = useI18n()
-  const selectedIds = useTournamentStore((s) => s.selectedIds)
-  const toggleStrategy = useTournamentStore((s) => s.toggleStrategy)
-  const selectAll = useTournamentStore((s) => s.selectAll)
-  const clearAll = useTournamentStore((s) => s.clearAll)
-
-  return (
-    <section>
-      <SectionTitle
-        icon={<StrategiesIcon className="size-4.5 text-slate-400" />}
-        action={
-          <span className="flex gap-1">
-            <Button onClick={selectAll}>{t.tournament.selectAll}</Button>
-            <Button onClick={clearAll}>{t.tournament.clearAll}</Button>
-          </span>
-        }
-      >
-        {t.tournament.strategies}
-        <span className="text-sm font-normal text-slate-500 tabular-nums dark:text-slate-400">
-          {selectedIds.length}/{strategyLibrary.length}
-        </span>
-      </SectionTitle>
-
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-        {strategyLibrary.map((strategy) => {
-          const checked = selectedIds.includes(strategy.id)
-          return (
-            <li key={strategy.id}>
-              <label
-                className={cx(
-                  'flex cursor-pointer gap-2.5 rounded-xl p-3 ring-1 transition-colors',
-                  checked
-                    ? 'bg-emerald-50 ring-emerald-300 dark:bg-emerald-500/10 dark:ring-emerald-500/30'
-                    : 'ring-slate-200 hover:bg-slate-50 dark:ring-slate-800 dark:hover:bg-slate-900',
-                )}
-              >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => toggleStrategy(strategy.id)}
-                  className="mt-0.5 size-4 shrink-0 accent-emerald-600"
-                />
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold">{resolve(strategy.nameKey)}</span>
-                  <span className="block text-xs text-pretty text-slate-500 dark:text-slate-400">
-                    {resolve(`strategies.${strategy.id}.description`)}
-                  </span>
-                </span>
-              </label>
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )
-}
 
 function NumberField({
   label,

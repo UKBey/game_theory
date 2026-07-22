@@ -38,6 +38,7 @@ export {
   Square as StopIcon,
   Settings2 as SetupIcon,
   Users as StrategiesIcon,
+  Check as CheckIcon,
   Trash2 as DeleteIcon,
   ChevronUp as MoveUpIcon,
   ChevronDown as MoveDownIcon,

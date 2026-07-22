@@ -78,6 +78,49 @@ describe('TournamentModule', () => {
     expect(within(firstRow).getByText('Kısasa Kısas')).toBeInTheDocument()
   })
 
+  it('strateji kartı gizli checkbox ile erişilebilir kalır ve seçim değiştirir', async () => {
+    const user = userEvent.setup()
+    useTournamentStore.setState({ selectedIds: ['titForTat'] })
+    renderModule()
+
+    // Görünen kutu özel çizilmiş olsa da altında gerçek bir checkbox var.
+    const tft = screen.getByRole('checkbox', { name: /^Kısasa Kısas/ })
+    expect(tft).toBeChecked()
+
+    await user.click(tft)
+    expect(useTournamentStore.getState().selectedIds).not.toContain('titForTat')
+  })
+
+  it('karakter rozetleri gösterilir', () => {
+    useTournamentStore.setState({ selectedIds: ['titForTat'] })
+    renderModule()
+
+    // Kısasa Kısas kibar, misilleme yapan ve affedicidir.
+    const card = screen.getByRole('checkbox', { name: /^Kısasa Kısas/ }).closest('label')!
+    expect(within(card).getByText('Kibar')).toBeInTheDocument()
+    expect(within(card).getByText('Misilleme')).toBeInTheDocument()
+    expect(within(card).getByText('Affedici')).toBeInTheDocument()
+
+    // Hep İhanet saldırgandır ve kibar değildir.
+    const defector = screen.getByRole('checkbox', { name: /^Hep İhanet/ }).closest('label')!
+    expect(within(defector).getByText('Saldırgan')).toBeInTheDocument()
+    expect(within(defector).queryByText('Kibar')).not.toBeInTheDocument()
+  })
+
+  it('seç/temizle düğmesi bağlama göre değişir', async () => {
+    const user = userEvent.setup()
+    useTournamentStore.setState({ selectedIds: ['titForTat'] })
+    renderModule()
+
+    // Hepsi seçili değilken "Tümünü seç" görünür.
+    await user.click(screen.getByRole('button', { name: 'Tümünü seç' }))
+    expect(useTournamentStore.getState().selectedIds).toHaveLength(strategyLibrary.length)
+
+    // Hepsi seçiliyken aynı yerde "Temizle" görünür.
+    await user.click(screen.getByRole('button', { name: 'Temizle' }))
+    expect(useTournamentStore.getState().selectedIds).toHaveLength(0)
+  })
+
   it('iki stratejiden azken çalıştırmayı engeller', async () => {
     const user = userEvent.setup()
     renderModule()

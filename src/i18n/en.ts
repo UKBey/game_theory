@@ -125,6 +125,14 @@ export const en = {
     alternator: { name: 'Alternator', description: 'Alternates between cooperating and defecting.' },
     random: { name: 'Random', description: 'Coin flip every round — a baseline for comparison.' },
   },
+  traits: {
+    nice: 'Nice',
+    retaliatory: 'Retaliatory',
+    forgiving: 'Forgiving',
+    aggressive: 'Aggressive',
+    random: 'Random',
+    hint: 'Axelrod found that almost every winning strategy was nice — it never defected first.',
+  },
   tournament: {
     setup: 'Setup',
     strategies: 'Strategies',

@@ -121,6 +121,14 @@ export const tr: Dictionary = {
     alternator: { name: 'Dönüşümlü', description: 'Sırayla işbirliği ve ihanet oynar.' },
     random: { name: 'Rastgele', description: 'Her tur yazı-tura — karşılaştırma için taban çizgisi.' },
   },
+  traits: {
+    nice: 'Kibar',
+    retaliatory: 'Misilleme',
+    forgiving: 'Affedici',
+    aggressive: 'Saldırgan',
+    random: 'Rastgele',
+    hint: 'Axelrod, kazanan stratejilerin neredeyse hepsinin kibar olduğunu buldu — ilk ihaneti asla yapmıyorlardı.',
+  },
   tournament: {
     setup: 'Kurulum',
     strategies: 'Stratejiler',

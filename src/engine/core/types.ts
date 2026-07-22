@@ -64,10 +64,31 @@ export interface MatchHistory {
  * (rastgele stratejiler `rng` parametresini kullanır). Bu determinizm,
  * simülasyonların tekrar üretilebilir olmasını sağlar.
  */
+/**
+ * Bir stratejinin davranış karakteri — Axelrod'un turnuva analizinden.
+ *
+ * Bu etiketler süs değil: Axelrod'un temel bulgusu, kazanan stratejilerin
+ * neredeyse hepsinin **kibar** (ilk ihaneti asla yapmayan) olmasıydı.
+ * Kullanıcı turnuvayı kurarken bu örüntüyü doğrudan görebilsin diye taşınıyorlar.
+ */
+export type StrategyTrait =
+  /** İlk ihaneti asla yapmaz. */
+  | 'nice'
+  /** İhanete karşılık verir — sömürülmeye izin vermez. */
+  | 'retaliatory'
+  /** Cezalandırdıktan sonra işbirliğine dönebilir. */
+  | 'forgiving'
+  /** Kışkırtılmadan ihanet eder. */
+  | 'aggressive'
+  /** Kararı rastgeleliğe dayanır. */
+  | 'random'
+
 export interface Strategy {
   readonly id: string
   /** Çeviri anahtarı. */
   readonly nameKey: string
+  /** Davranış karakteri; kural tabanlı kullanıcı stratejilerinde boştur. */
+  readonly traits?: readonly StrategyTrait[]
   readonly decide: (history: MatchHistory, rng: Rng) => BinaryMove
 }
 
