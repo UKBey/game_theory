@@ -3,7 +3,7 @@
 Interactive game theory: build payoff matrices, run strategy tournaments, and
 watch cooperation evolve — all in the browser, no backend.
 
-Available in English and Turkish.
+Available in English, Turkish, German and Russian.
 
 ## Modules
 
@@ -55,7 +55,7 @@ src/
 ├── workers/       # Web Worker wrappers for the long-running simulations
 ├── ui/            # React components, one folder per module
 ├── state/         # Zustand stores
-├── i18n/          # English and Turkish dictionaries (type-checked against each other)
+├── i18n/          # Four dictionaries, type-checked against the English source
 └── lib/           # URL state encoding and sharing
 ```
 
@@ -70,11 +70,27 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, Vitest.
 
 ## Deploying
 
-The build output is a static site, so any static host works.
+The site is live at <https://ukbey.github.io/game_theory/>.
 
-A GitHub Actions workflow (`.github/workflows/deploy.yml`) publishes to GitHub
-Pages on every push to `main`. To enable it once: **Settings → Pages → Build and
-deployment → Source: GitHub Actions**.
+Every push to `main` runs `.github/workflows/deploy.yml`, which type-checks,
+lints and tests before publishing. A failing check blocks the deploy, so a
+broken build never reaches the site.
 
-For a different host, `make build` and serve `dist/`. Because the app uses
-client-side routing, the host must fall back to `index.html` for unknown paths.
+Enabling this takes one manual step, once per repository:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Two things are easy to get wrong on a project page. The workflow handles both,
+which is worth knowing if you fork this or rename the repository:
+
+- **Base path.** The site is served from a subdirectory, so the build runs with
+  `BASE_PATH=/<repo-name>/`. Vite rewrites the asset URLs and the router reads
+  the same prefix from `import.meta.env.BASE_URL`. Without it every asset 404s.
+- **Client-side routing.** Pages cannot resolve `/tournament` on the server, so
+  `index.html` is copied to `404.html`. Pages serves that for unknown paths and
+  the app takes over from there.
+
+### Any other host
+
+`make build`, then serve `dist/`. Set `BASE_PATH` if the site lives in a
+subdirectory, and configure the host to fall back to `index.html` for unknown
+paths.
