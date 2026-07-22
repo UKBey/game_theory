@@ -24,7 +24,9 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Geliştirme ortamıyla aynı ana sürüm: npm'in bağımlılık çözümü
+          # sürümden sürüme değişebiliyor ve lock dosyası buna duyarlı.
+          node-version: 24
           cache: npm
 
       - run: npm ci
