@@ -37,6 +37,12 @@ Run `make` for the full list. The most used:
 | `make watch` | Tests in watch mode |
 | `make check` | Type-check, lint and test — run before committing |
 | `make build` | Production build into `dist/` |
+| `make icons` | Regenerate the PNG app icons from the brand mark |
+
+The icon is a 2×2 payoff matrix with the equilibrium cell highlighted. The
+source of truth is `public/favicon.svg`; `scripts/generate-icons.mjs` renders the
+PNG sizes that Safari and Android require, writing them without an image
+dependency. Edit the SVG, then run `make icons` and keep the two in step.
 
 ## Architecture
 

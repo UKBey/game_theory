@@ -2,8 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SVG modern tarayıcılarda tek başına yeter; PNG'ler Safari ana ekranı
+         ve Android yükleme akışı için. Vite bu yolların başına base ekler. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Tarayıcı arayüzü sayfanın temasıyla uyumlu olsun. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
+
     <meta
       name="description"
       content="Explore, simulate and solve game theory: matrix games, iterated tournaments, evolutionary and spatial dynamics."
