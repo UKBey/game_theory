@@ -11,7 +11,34 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
 
+    # Paket basina ayri PR yerine tek toplu PR. Ilk taramada alti ayri PR geldi;
+    # bunun her hafta tekrarlanmasi incelemeyi zorlastirir. Major surumler grup
+    # disinda kalir: kirici olabilirler ve kendi PR'larinda degerlendirilmeli.
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+
+    ignore:
+      # Node tiplerinin major surumu, calisan Node surumuyle ayni olmali.
+      # @types/node 26 kurulup Node 24 calistirilirsa derleyici var olmayan
+      # API'leri varmis gibi gosterir: derleme gecer, calisma zamani patlar.
+      # Node surumunu yukselttigimizde bu kural da guncellenir.
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+
+    # Action guncellemeleri deploy oncesi kontrollerden gectigi icin major'lar
+    # dahil toplu incelenebilir: bozuk bir surum yayina cikmadan build'i kirar.
+    groups:
+      github-actions:
+        patterns:
+          - '*'
