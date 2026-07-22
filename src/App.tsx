@@ -1,6 +1,7 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { I18nProvider } from '@/i18n'
+import { lazyWithReload } from '@/lib/chunkReload'
 import { Layout } from '@/ui/shared/Layout'
 import { HomePage } from '@/ui/modules/home/HomePage'
 import { NotFoundPage } from '@/ui/modules/NotFoundPage'
@@ -12,17 +13,20 @@ import { MODULES } from '@/ui/modules/registry'
  * Grafik kütüphanesi (Recharts) tek başına paketin yarısından fazlasını
  * kaplıyordu; bölmeden önce ana sayfayı açan kullanıcı da onu indiriyordu.
  * Artık her modülün kodu yalnızca o sayfaya girilince iniyor.
+ *
+ * `lazyWithReload`, yeni dağıtım sonrası eskiyen sayfayı kurtarır — ayrıntı
+ * için bkz. `lib/chunkReload.ts`.
  */
-const MatrixModule = lazy(() =>
+const MatrixModule = lazyWithReload(() =>
   import('@/ui/modules/matrix/MatrixModule').then((m) => ({ default: m.MatrixModule })),
 )
-const TournamentModule = lazy(() =>
+const TournamentModule = lazyWithReload(() =>
   import('@/ui/modules/tournament/TournamentModule').then((m) => ({ default: m.TournamentModule })),
 )
-const SpatialModule = lazy(() =>
+const SpatialModule = lazyWithReload(() =>
   import('@/ui/modules/spatial/SpatialModule').then((m) => ({ default: m.SpatialModule })),
 )
-const EvolutionModule = lazy(() =>
+const EvolutionModule = lazyWithReload(() =>
   import('@/ui/modules/evolution/EvolutionModule').then((m) => ({ default: m.EvolutionModule })),
 )
 
