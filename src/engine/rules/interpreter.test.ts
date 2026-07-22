@@ -125,6 +125,24 @@ describe('koşullar', () => {
   })
 })
 
+describe('bilinmeyen girdilere karşı dayanıklılık', () => {
+  // Kurallar URL'den gelebildiği için tip sisteminin "olamaz" dediği değerler
+  // çalışma zamanında mümkün. Ayrıştırıcı bunları elese de yorumlayıcı ikinci
+  // bir savunma hattı olarak güvenli davranmalı.
+  it('bilinmeyen koşul tipi hiçbir zaman eşleşmez', () => {
+    const alien = { type: 'gelecektenGelenKosul' } as unknown as Parameters<
+      typeof evaluateCondition
+    >[0]
+    expect(evaluateCondition(alien, { rounds: [] }, createRng(1))).toBe(false)
+  })
+
+  it('bilinmeyen eylem stratejinin yedeğine düşer', () => {
+    const alien = 'gelecektenGelenEylem' as unknown as Parameters<typeof resolveAction>[0]
+    expect(resolveAction(alien, { rounds: [] }, DEFECT)).toBe(DEFECT)
+    expect(resolveAction(alien, { rounds: [] }, COOPERATE)).toBe(COOPERATE)
+  })
+})
+
 describe('eylemler', () => {
   const rounds: RoundResult[] = [{ self: COOPERATE, opponent: DEFECT }]
 

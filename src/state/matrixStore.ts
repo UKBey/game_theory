@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { p } from '@/engine/core/payoff'
 import { prisonersDilemma, findGame } from '@/engine/games/classic'
+import { MAX_MATRIX_SIZE } from './shareState'
 import type { NormalFormGame, PayoffPair, PlayerId } from '@/engine/core/types'
 
 const CUSTOM_ID = 'custom'
@@ -38,6 +39,8 @@ interface MatrixState {
   reset: () => void
 }
 
+export { MAX_MATRIX_SIZE } from './shareState'
+
 export const useMatrixStore = create<MatrixState>()((set) => ({
   game: prisonersDilemma,
 
@@ -66,6 +69,10 @@ export const useMatrixStore = create<MatrixState>()((set) => ({
   addMove: (player) =>
     set((state) => {
       const { game } = state
+      // Ayni tavan URL ayristiricisinda da var: cozucunun Pareto taramasi
+      // O((satir*sutun)^2) oldugu icin sinirsiz buyume sekmeyi kilitler.
+      const current = player === 0 ? game.matrix.length : (game.matrix[0]?.length ?? 0)
+      if (current >= MAX_MATRIX_SIZE) return state
       if (player === 0) {
         const width = game.matrix[0]?.length ?? 0
         return {

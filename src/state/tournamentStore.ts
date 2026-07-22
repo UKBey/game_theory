@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { COOPERATE, DEFECT, type BinaryMove } from '@/engine/core/types'
 import { newRuleId } from '@/engine/rules/interpreter'
-import type { ActionType, Condition, Rule, RuleStrategy } from '@/engine/rules/types'
+import type { Condition, Rule, RuleStrategy } from '@/engine/rules/types'
 import { strategyLibrary } from '@/engine/strategies/library'
 import type { TournamentResult } from '@/engine/tournament/tournament'
 
@@ -187,23 +187,6 @@ export function defaultCondition(type: Condition['type']): Condition {
   }
 }
 
-export const ACTION_TYPES: readonly ActionType[] = [
-  'cooperate',
-  'defect',
-  'copyOpponentLast',
-  'repeatMyLast',
-  'oppositeOfMyLast',
-]
-
-export const CONDITION_TYPES: readonly Condition['type'][] = [
-  'always',
-  'firstRound',
-  'opponentLastMove',
-  'myLastMove',
-  'opponentDefectedEver',
-  'opponentDefectedInLast',
-  'opponentDefectedAllLast',
-  'opponentDefectRateAtLeast',
-  'roundAtLeast',
-  'randomChance',
-]
+// Beyaz listeler motor katmanında tanimli; UI ve paylasim ayristirici ayni
+// kaynaktan beslensin diye buradan yalnizca yeniden disa aktariliyor.
+export { ACTION_TYPES, CONDITION_TYPES } from '@/engine/rules/types'

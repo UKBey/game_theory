@@ -1,6 +1,13 @@
 import { p as payoffPair } from '@/engine/core/payoff'
 import type { NormalFormGame, PayoffPair } from '@/engine/core/types'
-import type { RuleStrategy } from '@/engine/rules/types'
+import {
+  ACTION_TYPES,
+  CONDITION_TYPES,
+  type ActionType,
+  type Condition,
+  type ConditionType,
+  type RuleStrategy,
+} from '@/engine/rules/types'
 import { isRecord, numberIn, oneOf, stringsFrom } from '@/lib/useShare'
 import { strategyLibrary } from '@/engine/strategies/library'
 import { evolutionaryGames } from '@/engine/evolution/games'
@@ -17,12 +24,37 @@ import { classicGames } from '@/engine/games/classic'
 
 const STRATEGY_IDS = strategyLibrary.map((strategy) => strategy.id)
 
+/**
+ * Kaynak tuketimi sinirlari.
+ *
+ * Paylasilan bir baglanti dusmanca hazirlanmis olabilir; buradaki tavanlar
+ * "hazirlanmis bir link sekmeyi kilitleyemesin" garantisini verir. Cozucunun
+ * Pareto taramasi O((satir*sutun)^2) oldugu icin matris tavani ozellikle onemli.
+ */
+export const MAX_MATRIX_SIZE = 12
+const MAX_LABEL_LENGTH = 60
+const MAX_CUSTOM_STRATEGIES = 16
+const MAX_RULES_PER_STRATEGY = 32
+const MAX_EVOLUTION_SHARES = 16
+
+/** Metin alanlarini tipe ve uzunluga zorlar; URL'den gelen dev metinler kirpilir. */
+function boundedText(value: unknown, fallback: string): string {
+  return typeof value === 'string' && value.length > 0
+    ? value.slice(0, MAX_LABEL_LENGTH)
+    : fallback
+}
+
+/** Tekrarlari eler; tekrarli kimlik listesi es dusman eliyle esles(tir)me patlamasi yaratabilir. */
+function unique(values: readonly string[]): string[] {
+  return [...new Set(values)]
+}
+
 function toMatrix(value: unknown): PayoffPair[][] | null {
-  if (!Array.isArray(value) || value.length < 2) return null
+  if (!Array.isArray(value) || value.length < 2 || value.length > MAX_MATRIX_SIZE) return null
 
   const rows: PayoffPair[][] = []
   for (const row of value) {
-    if (!Array.isArray(row) || row.length < 2) return null
+    if (!Array.isArray(row) || row.length < 2 || row.length > MAX_MATRIX_SIZE) return null
     const cells: PayoffPair[] = []
     for (const cell of row) {
       if (!isRecord(cell)) return null
@@ -54,10 +86,12 @@ export function parseMatrixShare(value: unknown): NormalFormGame | null {
   if (rowMoves.length !== matrix.length || colMoves.length !== matrix[0]!.length) return null
 
   return {
-    id: typeof value.id === 'string' ? value.id : 'custom',
-    nameKey: typeof value.nameKey === 'string' ? value.nameKey : 'matrix.custom',
-    rowMoves,
-    colMoves,
+    // Kimlik ve ad disaridan alinmaz: serbest bir nameKey, sozlukten rastgele
+    // bir metni oyun adi olarak gosterebilirdi. Hazir oyun degilse oyun ozeldir.
+    id: 'custom',
+    nameKey: 'matrix.custom',
+    rowMoves: rowMoves.map((label) => boundedText(label, '?')),
+    colMoves: colMoves.map((label) => boundedText(label, '?')),
     matrix,
   }
 }
@@ -72,29 +106,62 @@ export interface TournamentShare {
   includeSelfPlay: boolean
 }
 
+/**
+ * Kosulu alan alan yeniden kurar.
+ *
+ * `as Condition` ile gecirmek yeterli degildi: bilinmeyen bir eylem yorumlayicidan
+ * `undefined` hamle dondurup maç motorunu cokertiyor, kosul icindeki sayisal
+ * alanlar ise hic dogrulanmiyordu. Artik tip beyaz listeden, sayilar araliktan
+ * gecmeden kosul kabul edilmez.
+ */
+function sanitizeCondition(value: unknown): Condition | null {
+  if (!isRecord(value) || typeof value.type !== 'string') return null
+  if (!(CONDITION_TYPES as readonly string[]).includes(value.type)) return null
+  const kind = value.type as ConditionType
+
+  switch (kind) {
+    case 'opponentLastMove':
+    case 'myLastMove':
+      return { type: kind, move: value.move === 1 ? 1 : 0 }
+    case 'opponentDefectedInLast':
+    case 'opponentDefectedAllLast':
+      return { type: kind, n: Math.round(numberIn(value.n, 1, 200, 1)) }
+    case 'opponentDefectRateAtLeast':
+      return { type: kind, rate: numberIn(value.rate, 0, 1, 0.5) }
+    case 'roundAtLeast':
+      return { type: kind, round: Math.round(numberIn(value.round, 1, 100000, 1)) }
+    case 'randomChance':
+      return { type: kind, probability: numberIn(value.probability, 0, 1, 0.5) }
+    default:
+      return { type: kind }
+  }
+}
+
 /** Kural tabanlı stratejiler serbest biçimli; yalnızca güvenli iskeleti kabul ediyoruz. */
 function toCustomStrategies(value: unknown): RuleStrategy[] {
   if (!Array.isArray(value)) return []
 
-  return value.flatMap((entry, index): RuleStrategy[] => {
+  return value.slice(0, MAX_CUSTOM_STRATEGIES).flatMap((entry, index): RuleStrategy[] => {
     if (!isRecord(entry)) return []
-    const rules = Array.isArray(entry.rules) ? entry.rules : []
+    const rules = Array.isArray(entry.rules) ? entry.rules.slice(0, MAX_RULES_PER_STRATEGY) : []
     const safeRules = rules.flatMap((rule, ruleIndex) => {
-      if (!isRecord(rule) || !isRecord(rule.condition)) return []
-      if (typeof rule.condition.type !== 'string' || typeof rule.action !== 'string') return []
+      if (!isRecord(rule) || typeof rule.action !== 'string') return []
+      if (!(ACTION_TYPES as readonly string[]).includes(rule.action)) return []
+      const condition = sanitizeCondition(rule.condition)
+      if (!condition) return []
       return [
         {
-          id: typeof rule.id === 'string' ? rule.id : `shared-${index}-${ruleIndex}`,
-          condition: rule.condition as RuleStrategy['rules'][number]['condition'],
-          action: rule.action as RuleStrategy['rules'][number]['action'],
+          id: boundedText(rule.id, `shared-${index}-${ruleIndex}`),
+          condition,
+          action: rule.action as ActionType,
         },
       ]
     })
 
     return [
       {
-        id: typeof entry.id === 'string' ? entry.id : `shared-${index}`,
-        name: typeof entry.name === 'string' ? entry.name : `Shared ${index + 1}`,
+        id: boundedText(entry.id, `shared-${index}`),
+        name: boundedText(entry.name, `Shared ${index + 1}`),
         rules: safeRules,
         fallback: entry.fallback === 1 ? 1 : 0,
       },
@@ -109,7 +176,7 @@ export function parseTournamentShare(
   if (!isRecord(value)) return null
 
   return {
-    selectedIds: stringsFrom(value.selectedIds, STRATEGY_IDS) ?? defaults.selectedIds,
+    selectedIds: unique(stringsFrom(value.selectedIds, STRATEGY_IDS) ?? defaults.selectedIds),
     customStrategies: toCustomStrategies(value.customStrategies),
     rounds: numberIn(value.rounds, 1, 2000, defaults.rounds),
     repetitions: numberIn(value.repetitions, 1, 200, defaults.repetitions),
@@ -172,9 +239,12 @@ export function parseEvolutionShare(
   return {
     source: oneOf(value.source, ['game', 'ecology'] as const, defaults.source),
     gameId: oneOf(value.gameId, gameIds, defaults.gameId),
-    strategyIds: stringsFrom(value.strategyIds, STRATEGY_IDS) ?? defaults.strategyIds,
+    strategyIds: unique(stringsFrom(value.strategyIds, STRATEGY_IDS) ?? defaults.strategyIds),
     // Paylar en az iki strateji içermeli; aksi hâlde replikatör anlamsızdır.
-    shares: shares && shares.length >= 2 ? shares : defaults.shares,
+    shares:
+      shares && shares.length >= 2 && shares.length <= MAX_EVOLUTION_SHARES
+        ? shares
+        : defaults.shares,
     duration: numberIn(value.duration, 10, 200, defaults.duration),
     rounds: numberIn(value.rounds, 1, 2000, defaults.rounds),
     noise: numberIn(value.noise, 0, 0.5, defaults.noise),

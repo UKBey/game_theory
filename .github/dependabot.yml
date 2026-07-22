@@ -1,0 +1,17 @@
+# Bagimlilik guncellemelerini otomatik PR olarak onerir.
+#
+# npm tarafi guvenlik yamalarini bekletmemek icin; github-actions tarafi ise
+# SHA'ya sabitlenmis action'larin guncel kalmasi icin (Dependabot sabitlenmis
+# SHA'yi yeni surumun SHA'siyla degistirmeyi bilir).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

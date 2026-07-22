@@ -21,6 +21,26 @@ export type ConditionType =
   | 'roundAtLeast'
   | 'randomChance'
 
+/**
+ * Çalışma zamanı beyaz listeleri.
+ *
+ * Tipler derlemede siliniyor; URL'den gelen veriyi doğrularken elimizde
+ * çalışma zamanında da geçerli bir liste olmalı. UI seçicileri ve paylaşım
+ * ayrıştırıcısı aynı listeden beslenir, yeni bir koşul eklenince tek yer değişir.
+ */
+export const CONDITION_TYPES: readonly ConditionType[] = [
+  'always',
+  'firstRound',
+  'opponentLastMove',
+  'myLastMove',
+  'opponentDefectedEver',
+  'opponentDefectedInLast',
+  'opponentDefectedAllLast',
+  'opponentDefectRateAtLeast',
+  'roundAtLeast',
+  'randomChance',
+]
+
 export type Condition =
   | { type: 'always' }
   | { type: 'firstRound' }
@@ -48,6 +68,15 @@ export type ActionType =
   | 'copyOpponentLast'
   | 'repeatMyLast'
   | 'oppositeOfMyLast'
+
+/** `CONDITION_TYPES` ile aynı gerekçe: doğrulama için çalışma zamanı listesi. */
+export const ACTION_TYPES: readonly ActionType[] = [
+  'cooperate',
+  'defect',
+  'copyOpponentLast',
+  'repeatMyLast',
+  'oppositeOfMyLast',
+]
 
 export interface Rule {
   readonly id: string

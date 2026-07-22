@@ -47,6 +47,11 @@ export function evaluateCondition(
 
     case 'randomChance':
       return rng() < condition.probability
+
+    // Tip sistemi burada "olamaz" der; ama kosullar URL'den gelebildigi icin
+    // calisma zamaninda bilinmeyen bir tip mumkun. Eslesmemis kosul yanlistir.
+    default:
+      return false
   }
 }
 
@@ -70,6 +75,11 @@ export function resolveAction(
       return last ? last.self : fallback
     case 'oppositeOfMyLast':
       return last ? (last.self === COOPERATE ? DEFECT : COOPERATE) : fallback
+
+    // Bilinmeyen eylem `undefined` hamle dondurup mac motorunu cokertiyordu;
+    // guvenli davranis stratejinin kendi yedegine dusmek.
+    default:
+      return fallback
   }
 }
 

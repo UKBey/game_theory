@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { classicGames } from '@/engine/games/classic'
 import { analyzeGame } from '@/engine/solver'
 import { useI18n } from '@/i18n'
-import { useMatrixStore } from '@/state/matrixStore'
+import { MAX_MATRIX_SIZE, useMatrixStore } from '@/state/matrixStore'
 import {
   AddIcon,
   InfoIcon,
@@ -61,7 +61,11 @@ function Toolbar() {
               <RemoveIcon className="size-4" />
             </Button>
             <span className="w-5 text-center text-sm font-semibold tabular-nums">{rows}</span>
-            <Button aria-label={t.matrix.addRow} onClick={() => addMove(0)}>
+            <Button
+              aria-label={t.matrix.addRow}
+              onClick={() => addMove(0)}
+              disabled={rows >= MAX_MATRIX_SIZE}
+            >
               <AddIcon className="size-4" />
             </Button>
           </div>
@@ -77,7 +81,11 @@ function Toolbar() {
               <RemoveIcon className="size-4" />
             </Button>
             <span className="w-5 text-center text-sm font-semibold tabular-nums">{cols}</span>
-            <Button aria-label={t.matrix.addCol} onClick={() => addMove(1)}>
+            <Button
+              aria-label={t.matrix.addCol}
+              onClick={() => addMove(1)}
+              disabled={cols >= MAX_MATRIX_SIZE}
+            >
               <AddIcon className="size-4" />
             </Button>
           </div>
